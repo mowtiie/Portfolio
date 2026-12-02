@@ -6,17 +6,17 @@
     "language": "Kotlin",
     "topics": [
       "android",
+      "desktop-app",
       "jetpack-compose",
       "kotlin",
+      "kotlin-multiplatform",
       "notes",
-      "notes-app",
-      "offline-first",
       "room",
       "self-hosted",
       "supabase"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-11-30T16:42:08Z"
+    "pushed_at": "2026-12-01T20:31:13Z"
   },
   {
     "name": "Resonate",
@@ -34,6 +34,22 @@
     ],
     "stargazers_count": 1,
     "pushed_at": "2026-11-28T19:02:00Z"
+  },
+  {
+    "name": "Barangay-RMS",
+    "description": "Web-based Census Record Management System with an E-Services Portal",
+    "html_url": "https://github.com/mowtiie/Barangay-RMS",
+    "language": "PHP",
+    "topics": [
+      "css",
+      "javascript",
+      "mysql",
+      "php",
+      "rms",
+      "website"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-11-26T22:23:50Z"
   },
   {
     "name": "Mesgard",
