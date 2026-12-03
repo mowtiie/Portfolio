@@ -1,5 +1,39 @@
 [
   {
+    "name": "FeedIt",
+    "description": "A free and open-source RSS Feed application for Android.",
+    "html_url": "https://github.com/mowtiie/FeedIt",
+    "language": "Java",
+    "topics": [
+      "android",
+      "feed-reader",
+      "material3",
+      "rss",
+      "rss-feed",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-03T04:26:01Z"
+  },
+  {
+    "name": "Mesgard",
+    "description": "Real-time messaging for schools and institutions. Android app on a self-hostable Supabase backend.",
+    "html_url": "https://github.com/mowtiie/Mesgard",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "jetpack-compose",
+      "kotlin",
+      "material3",
+      "messaging",
+      "self-hosted",
+      "supabase"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-02T15:09:47Z"
+  },
+  {
     "name": "Writa",
     "description": "Offline-first Android notes app that syncs to your own Supabase project.",
     "html_url": "https://github.com/mowtiie/Writa",
@@ -50,23 +84,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-11-26T22:23:50Z"
-  },
-  {
-    "name": "Mesgard",
-    "description": "Real-time messaging for schools and institutions. Android app on a self-hostable Supabase backend.",
-    "html_url": "https://github.com/mowtiie/Mesgard",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "jetpack-compose",
-      "kotlin",
-      "material3",
-      "messaging",
-      "self-hosted",
-      "supabase"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-11-25T03:49:29Z"
   },
   {
     "name": "Neovim-Config",
@@ -256,23 +273,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-10-27T20:33:38Z"
-  },
-  {
-    "name": "FeedIt",
-    "description": "A free and open-source RSS Feed application for Android.",
-    "html_url": "https://github.com/mowtiie/FeedIt",
-    "language": "Java",
-    "topics": [
-      "android",
-      "feed-reader",
-      "material3",
-      "rss",
-      "rss-feed",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-10-26T17:33:20Z"
   },
   {
     "name": "EasyBank",
