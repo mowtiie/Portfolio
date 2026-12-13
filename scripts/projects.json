@@ -1,5 +1,59 @@
 [
   {
+    "name": "Faithfully-App",
+    "description": "The Android application for the Faithfully system.",
+    "html_url": "https://github.com/mowtiie/Faithfully-App",
+    "language": "Java",
+    "topics": [
+      "android",
+      "firebase",
+      "firebase-auth",
+      "firebase-storage",
+      "firestore",
+      "java",
+      "material3",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-13T15:29:37Z"
+  },
+  {
+    "name": "Faithfully-Web",
+    "description": "The website for the Faithfully system.",
+    "html_url": "https://github.com/mowtiie/Faithfully-Web",
+    "language": "JavaScript",
+    "topics": [
+      "css",
+      "firebase",
+      "firebase-auth",
+      "firebase-storage",
+      "firestore",
+      "html",
+      "javascript",
+      "website"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-13T15:29:34Z"
+  },
+  {
+    "name": "Mesgard",
+    "description": "Real-time messaging for schools and institutions. Android app on a self-hostable Supabase backend.",
+    "html_url": "https://github.com/mowtiie/Mesgard",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "jetpack-compose",
+      "kotlin",
+      "material3",
+      "messaging",
+      "self-hosted",
+      "supabase"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-13T11:37:11Z"
+  },
+  {
     "name": "FeedIt",
     "description": "A free and open-source RSS Feed application for Android.",
     "html_url": "https://github.com/mowtiie/FeedIt",
@@ -32,23 +86,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-12-12T22:37:58Z"
-  },
-  {
-    "name": "Mesgard",
-    "description": "Real-time messaging for schools and institutions. Android app on a self-hostable Supabase backend.",
-    "html_url": "https://github.com/mowtiie/Mesgard",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "jetpack-compose",
-      "kotlin",
-      "material3",
-      "messaging",
-      "self-hosted",
-      "supabase"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-02T15:09:47Z"
   },
   {
     "name": "Writa",
@@ -359,43 +396,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-10-26T14:44:33Z"
-  },
-  {
-    "name": "Faithfully-App",
-    "description": "The Android application for the Faithfully system.",
-    "html_url": "https://github.com/mowtiie/Faithfully-App",
-    "language": "Java",
-    "topics": [
-      "android",
-      "firebase",
-      "firebase-auth",
-      "firebase-storage",
-      "firestore",
-      "java",
-      "material3",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-10-25T18:06:22Z"
-  },
-  {
-    "name": "Faithfully-Web",
-    "description": "The website for the Faithfully system.",
-    "html_url": "https://github.com/mowtiie/Faithfully-Web",
-    "language": "JavaScript",
-    "topics": [
-      "css",
-      "firebase",
-      "firebase-auth",
-      "firebase-storage",
-      "firestore",
-      "html",
-      "javascript",
-      "website"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-10-25T17:44:27Z"
   },
   {
     "name": "Picsheaf",
