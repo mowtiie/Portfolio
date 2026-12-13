@@ -205,8 +205,8 @@ main {
   padding-bottom: 3rem;
 }
 
-/* Inner pages read as one centered column. The home page lays out its own sections. */
-body:not(.home) main.wrap {
+/* Every page reads as one centered column. */
+main.wrap {
   width: min(100% - 2 * var(--gutter), 72rem);
 }
 
@@ -238,7 +238,6 @@ body:not(.home) main.wrap {
 
 .hero-title {
   font-size: clamp(3rem, 1rem + 10vw, 7.5rem);
-  margin-bottom: 0;
 }
 
 .lede {
@@ -284,12 +283,12 @@ main > section > :not(.section-title) {
   margin-bottom: 1rem;
 }
 
-/* Dotted line that fills the space between a project name and its details. */
+/* Dotted line that fills the space between a row label and its detail. */
 .leader {
   flex: 1 1 1rem;
   min-width: 1rem;
-  align-self: flex-end;
-  margin-bottom: 0.4em;
+  /* An empty box has no text, so its bottom edge is what sits on the baseline. */
+  align-self: baseline;
   border-bottom: 1px dotted var(--text-soft);
 }
 
@@ -303,10 +302,18 @@ main > section > :not(.section-title) {
 
 .intro-text { min-width: 0; }
 
-.subtitle {
-  font-size: 1.0625rem;
+.intro-about {
+  max-width: 48ch;
   color: var(--text-soft);
-  text-wrap: balance;
+  text-wrap: pretty;
+}
+
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
 }
 
 /* A little taped-on photo. */
@@ -324,15 +331,6 @@ main > section > :not(.section-title) {
   width: 100%;
   height: auto;
 }
-
-.intro-about {
-  max-width: 60ch;
-  margin-top: 3rem;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
-.intro-cta { margin-top: 1.5rem; }
 
 /* ---------- Timeline ---------- */
 /* A stitched thread runs down the page, with an entry hanging off it at each dot. */
@@ -805,6 +803,15 @@ main > section > :not(.section-title) {
 
 .note-title { font-weight: 600; }
 
+/* A first place gets the same filled stamp as the current timeline entry. */
+.is-champion .note-title {
+  align-self: flex-start;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+}
+
 .note-text {
   color: var(--text-soft);
   font-size: 0.875rem;
@@ -827,33 +834,51 @@ main > section > :not(.section-title) {
 /* Hidden by the filter; keeps the rule from being beaten by display values above. */
 .project[hidden] { display: none; }
 
-/* ---------- Contact ---------- */
-.contact-intro p {
-  max-width: 34ch;
-  margin-bottom: 1.5rem;
-  color: var(--text-soft);
-  text-wrap: pretty;
+/* ---------- Rows ---------- */
+/* A label, a dotted line, then its detail or link. */
+.rows {
+  max-width: 40rem;
+  list-style: none;
 }
 
-/* Each way to reach me is a row: a label, a dotted line, then the link. */
-.contact-rows { list-style: none; }
-
-.contact-rows li {
+.rows li {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
   min-height: 2.5rem;
 }
 
-.contact-label {
+.row-note {
   color: var(--text-soft);
   font-size: 0.8125rem;
 }
 
-.contact-rows a {
+/* A long detail wraps inside its own column, against the right edge. */
+.rows .row-note:last-child { text-align: end; }
+
+.rows a {
   display: inline-flex;
   align-items: center;
   min-height: 2rem;
+}
+
+.section-intro + .rows { margin-top: 1rem; }
+
+.section-more {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+}
+
+/* ---------- Contact ---------- */
+.contact-intro {
+  margin-bottom: 1.5rem;
+}
+
+.contact-intro p {
+  max-width: 34ch;
+  margin-bottom: 1.5rem;
+  color: var(--text-soft);
+  text-wrap: pretty;
 }
 
 .button {
@@ -871,8 +896,10 @@ main > section > :not(.section-title) {
 
 /* Quiet on purpose: few visitors need it, so no box. */
 .pgp {
-  max-width: 32rem;
+  max-width: 40rem;
   margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px dotted var(--rule);
 }
 
 .pgp-label {
@@ -896,51 +923,7 @@ main > section > :not(.section-title) {
   font-size: 0.8125rem;
 }
 
-/* ---------- Home: everything is centered ---------- */
-.home main { text-align: center; }
-
-.home .intro {
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.home .intro-about { margin-inline: auto; }
-
-/* Sections stack their title above the content, in one centered column. */
-.home main > section {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 40rem;
-  margin-inline: auto;
-}
-
-.home main > section > :not(.section-title) { grid-column: 1; }
-
-.home .section-title {
-  grid-row: auto;
-  position: static;
-}
-
-/* Contact breaks from the centered flow: two columns, text aligned to the start. */
-.home #contact {
-  max-width: 56rem;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  column-gap: 3rem;
-  align-items: start;
-  text-align: start;
-}
-
-.home #contact > * { grid-column: auto; }
-
-.home #contact .pgp {
-  grid-column: 1 / -1;
-  max-width: none;
-  margin: 2.5rem 0 0;
-  padding-top: 1.5rem;
-  border-top: 1px dotted var(--rule);
-}
-
-
+/* ---------- Home ---------- */
 /* The hero already says the name, so the header only needs the nav. */
 .home .site-brand { display: none; }
 .home .site-header { justify-content: flex-end; }
@@ -1033,13 +1016,15 @@ main > section > :not(.section-title) {
   }
 
   .intro-text .hero-title,
-  .intro-text .subtitle,
+  .intro-text .intro-about,
+  .intro-text .intro-links,
   .intro .photo {
     animation: rise 0.5s ease-out backwards;
   }
 
-  .intro-text .subtitle { animation-delay: 0.08s; }
-  .intro .photo { animation-delay: 0.16s; }
+  .intro-text .intro-about { animation-delay: 0.08s; }
+  .intro-text .intro-links { animation-delay: 0.16s; }
+  .intro .photo { animation-delay: 0.24s; }
 
   /* The cursor blinks for four seconds, then rests. Blinking that never stops would need a pause control. */
   @keyframes blink {
@@ -1088,10 +1073,6 @@ main > section > :not(.section-title) {
   main > section { grid-template-columns: minmax(0, 1fr); }
   main > section > :not(.section-title) { grid-column: 1; }
   .section-title { grid-row: auto; position: static; }
-
-  .home #contact { grid-template-columns: minmax(0, 1fr); }
-  .home #contact > * { grid-column: 1; }
-  .home #contact .contact-rows { margin-top: 1.5rem; }
 }
 
 @media (max-width: 35em) {
@@ -1116,7 +1097,9 @@ main > section > :not(.section-title) {
   .pgp-download,
   .site-nav a,
   .footer-links a,
-  .contact-rows a,
+  .rows a,
+  .intro-links a,
+  .section-more a,
   .filter-reset,
   .filter-clear,
   .query-reference summary {

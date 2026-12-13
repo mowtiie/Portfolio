@@ -4,16 +4,21 @@
 // The fetched repos are saved to scripts/projects.json. --cached renders from that file instead of calling the API.
 //
 // It fills the <!-- projects:start --> ... <!-- projects:end --> block in commits/index.html
-// with the ledger and its filters.
+// with the ledger and its filters, and the <!-- featured:start --> block in index.html
+// with the selected projects.
 
 import { readFile, writeFile } from 'node:fs/promises';
 
 const USER = 'mowtiie';
 const PROJECTS_PAGE = new URL('../commits/index.html', import.meta.url);
+const HOME_PAGE = new URL('../index.html', import.meta.url);
 const CACHE_FILE = new URL('./projects.json', import.meta.url);
 
 // Repos that are not projects (profile README, this site).
 const EXCLUDE = new Set(['mowtiie', 'Portfolio']);
+
+// Repos shown as "selected work" on the home page, in this order.
+const FEATURED = ['Barangay-RMS', 'Saleling', 'Spinebound'];
 
 // Application type, taken from the first rule whose topics match a repo.
 const TYPES = [
@@ -192,6 +197,19 @@ ${projects.map(renderItem).join('\n')}
       </ul>`;
 }
 
+function renderFeaturedBlock(projects) {
+  const featured = FEATURED.map((name) => {
+    const project = projects.find(({ repo }) => repo.name === name);
+    if (!project) throw new Error(`Featured repo '${name}' is not in the project list.`);
+    return project;
+  });
+
+  return `<ul class="project-list" role="list">
+${featured.map(renderItem).join('\n')}
+      </ul>
+      <p class="section-more"><a href="/commits/">all ${projects.length} projects</a></p>`;
+}
+
 async function replaceBlock(file, name, content) {
   const start = `<!-- ${name}:start -->`;
   const end = `<!-- ${name}:end -->`;
@@ -206,4 +224,5 @@ async function replaceBlock(file, name, content) {
 
 const projects = (await loadRepos()).map(toProject);
 await replaceBlock(PROJECTS_PAGE, 'projects', renderProjectsBlock(projects));
+await replaceBlock(HOME_PAGE, 'featured', renderFeaturedBlock(projects));
 console.log(`Wrote ${projects.length} projects`);

@@ -21,13 +21,13 @@ Then open `http://localhost:8000`.
 
 ## Project list
 
-The commits page is generated from my public GitHub repos by a Node script. The site itself stays static.
+The commits page and the selected work on the home page are generated from my public GitHub repos by a Node script. The site itself stays static.
 
 ```bash
 node scripts/update-projects.mjs
 ```
 
-This needs Node 18 or newer. It fetches the repos, saves them to `scripts/projects.json`, and rewrites the project list in `commits/index.html`. Set `GITHUB_TOKEN` to avoid API rate limits.
+This needs Node 18 or newer. It fetches the repos, saves them to `scripts/projects.json`, and rewrites the project lists in `commits/index.html` and `index.html`. The home page picks are the `FEATURED` list at the top of the script. Set `GITHUB_TOKEN` to avoid API rate limits.
 
 To re-render from the saved data without calling the API:
 
