@@ -17,18 +17,49 @@ const CACHE_FILE = new URL('./projects.json', import.meta.url);
 // Repos that are not projects (profile README, this site).
 const EXCLUDE = new Set(['mowtiie', 'Portfolio']);
 
-// Repos shown as "selected work" on the home page, in this order.
+// Repos shown as "featured projects" on the home page, in this order.
 const FEATURED = ['Barangay-RMS', 'Saleling', 'Spinebound'];
+
+// Each icon says what its project is for. The names are symbols in icons/symbols.svg.
+// A repo that isn't listed gets its platform's symbol.
+const PROJECT_ICONS = {
+  Appareal: 'shirt',
+  'Barangay-RMS': 'hall',
+  Centsation: 'coins',
+  CheckMate: 'checkbox',
+  Dearest: 'journal',
+  DueIt: 'calendar',
+  EasyBank: 'bank',
+  Faithful: 'pin',
+  'Faithfully-App': 'pin',
+  'Faithfully-Web': 'pin',
+  FeedIt: 'rss',
+  Flashback: 'cards',
+  Harriet: 'robot',
+  HubStock: 'truck',
+  IReport: 'warning',
+  Keyheimer: 'key',
+  Mesgard: 'chat',
+  'Neovim-Config': 'terminal',
+  Pares: 'heart',
+  Picsheaf: 'image',
+  ReadMe: 'bookshelf',
+  Resonate: 'wave',
+  Saleling: 'tag',
+  Spinebound: 'book',
+  Ticketree: 'ticket',
+  Writa: 'pen',
+};
 
 // Application type, taken from the first rule whose topics match a repo.
 const TYPES = [
-  { slug: 'android-app', label: 'Android app', topics: ['android'] },
-  { slug: 'discord-bot', label: 'Discord bot', topics: ['discord-bot'] },
-  { slug: 'desktop-app', label: 'Desktop app', topics: ['desktop', 'gtk4', 'windows', 'linux'] },
-  { slug: 'web-app', label: 'Web app', topics: ['website', 'aspnet-core', 'web-api'] },
-  { slug: 'config', label: 'Config', topics: ['dotfiles', 'neovim', 'neovim-config'] },
+  { slug: 'android-app', symbol: 'phone', label: 'Android app', topics: ['android'] },
+  { slug: 'discord-bot', symbol: 'chat', label: 'Discord bot', topics: ['discord-bot'] },
+  { slug: 'desktop-app', symbol: 'desktop', label: 'Desktop app', topics: ['desktop', 'gtk4', 'windows', 'linux'] },
+  { slug: 'web-app', symbol: 'web', label: 'Web app', topics: ['website', 'aspnet-core', 'web-api'] },
+  { slug: 'config', symbol: 'code', label: 'Config', topics: ['dotfiles', 'neovim', 'neovim-config'] },
 ];
-const OTHER = { slug: 'other', label: 'Other' };
+const OTHER = { slug: 'other', symbol: 'code', label: 'Other' };
 
 // Projects with at least this many stars get a stronger star count.
 const STARRED_AT = 10;
@@ -94,12 +125,18 @@ function toProject(repo) {
   return { repo, type: typeOf(repo), language, languageSlug: language ? slugify(language) : '' };
 }
 
+// Decorative, because the project name below it says what this is.
+function renderIcon({ name }, { symbol }) {
+  return `<svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#${PROJECT_ICONS[name] ?? symbol}"/></svg>`;
+}
+
 function renderItem({ repo, type, language, languageSlug }, heading) {
   const description = repo.description ? `\n        <p class="project-desc">${escapeHtml(repo.description)}</p>` : '';
   const stars = repo.stargazers_count;
   const starred = stars >= STARRED_AT ? ' is-starred' : '';
   const starsText = stars ? `${stars} ${stars === 1 ? 'star' : 'stars'}` : '';
   return `      <li class="project note" data-platform="${type.slug}" data-language="${languageSlug}">
+        ${renderIcon(repo, type)}
         <${heading} class="project-name"><a href="${repo.html_url}" target="_blank" rel="noopener">${escapeHtml(repo.name)}<span class="visually-hidden"> (opens in a new tab)</span></a></${heading}>${description}
         <p class="project-meta">
           <span class="meta-platform">${type.label}</span>

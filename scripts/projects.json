@@ -1,22 +1,5 @@
 [
   {
-    "name": "Spinebound",
-    "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
-    "html_url": "https://github.com/mowtiie/Spinebound",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "ebook-reader",
-      "epub-reader",
-      "jeptack-compose",
-      "kotlin",
-      "material3",
-      "readium"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-12T17:05:57Z"
-  },
-  {
     "name": "FeedIt",
     "description": "A free and open-source RSS Feed application for Android.",
     "html_url": "https://github.com/mowtiie/FeedIt",
@@ -31,7 +14,24 @@
       "xml"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-12-04T06:19:20Z"
+    "pushed_at": "2026-12-13T08:28:50Z"
+  },
+  {
+    "name": "Spinebound",
+    "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
+    "html_url": "https://github.com/mowtiie/Spinebound",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "ebook-reader",
+      "epub-reader",
+      "jeptack-compose",
+      "kotlin",
+      "material3",
+      "readium"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-12T22:37:58Z"
   },
   {
     "name": "Mesgard",

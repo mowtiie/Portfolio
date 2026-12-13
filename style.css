@@ -83,7 +83,7 @@
 body {
   --gutter: clamp(1.25rem, 4vw, 4rem);
   /* Width of the left margin that holds section titles. */
-  --label-col: 12rem;
+  --label-col: 13rem;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -100,7 +100,7 @@ body {
 }
 
 .wrap {
-  width: min(100% - 2 * var(--gutter), 100rem);
+  width: min(100% - 2 * var(--gutter), 72rem);
   margin-inline: auto;
 }
 
@@ -203,11 +203,6 @@ a:focus-visible, button:focus-visible {
 main {
   flex: 1;
   padding-bottom: 3rem;
-}
-
-/* Every page reads as one centered column. */
-main.wrap {
-  width: min(100% - 2 * var(--gutter), 72rem);
 }
 
 /* Titles scale with the screen; the minimum and maximum stay within 2.5x. */
@@ -393,48 +388,18 @@ main > section > :not(.section-title) {
   color: var(--bg);
 }
 
-.timeline-title { font-weight: 600; }
+.timeline-title {
+  font-size: inherit;
+  font-weight: 600;
+}
 
 .timeline-text {
-  max-width: 44ch;
+  max-width: 52ch;
   color: var(--text-soft);
   font-size: 0.875rem;
   text-wrap: pretty;
 }
 
-/* On wide screens the thread runs down the middle and entries swap sides. */
-@media (min-width: 50em) {
-  .timeline { padding-inline-start: 0; }
-  .timeline::before { inset-inline-start: 50%; }
-
-  .timeline li { width: 50%; }
-
-  .timeline li:nth-child(odd) {
-    align-self: flex-start;
-    padding-inline-end: 2.5rem;
-    text-align: end;
-  }
-
-  .timeline li:nth-child(even) {
-    align-self: flex-end;
-    padding-inline-start: 2.5rem;
-  }
-
-  .timeline li:nth-child(odd)::before { inset-inline: auto -0.375rem; }
-  .timeline li:nth-child(even)::before { inset-inline: -0.375rem auto; }
-
-  .timeline li:nth-child(odd) .timeline-text { margin-inline-start: auto; }
-}
-
-/* On wide screens the thread is centered, so the title and intro line up with it.
-   Below that the thread hugs the left edge, so the heading stays left too. */
-@media (min-width: 50em) {
-  .timeline-page main > .page-title,
-  .timeline-page main > .lede {
-    margin-inline: auto;
-    text-align: center;
-  }
-}
 /* ---------- Projects ---------- */
 /* The controls only work with JavaScript, so they only take up space once it is available.
    The page sets the "js" class before first paint, so nothing jumps when the script loads. */
@@ -597,9 +562,8 @@ main > section > :not(.section-title) {
   text-wrap: pretty;
 }
 
-/* Sticky notes: one for each project and each milestone. */
-.project-list,
-.note-list {
+/* Sticky notes: one for each project and each competition season. */
+.project-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
   gap: 2rem 1.5rem;
@@ -686,27 +650,6 @@ main > section > :not(.section-title) {
 /* With a single platform chosen, every note would show the same platform. */
 .project-list[data-platform-filtered] .meta-platform { display: none; }
 
-.note-date {
-  color: var(--text-soft);
-  font-size: 0.75rem;
-}
-
-.note-title { font-weight: 600; }
-
-/* A first place gets the same filled stamp as the current timeline entry. */
-.is-champion .note-title {
-  align-self: flex-start;
-  padding: 0.125rem 0.625rem;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-}
-
-.note-text {
-  color: var(--text-soft);
-  font-size: 0.875rem;
-  text-wrap: pretty;
-}
 /* A short line of context under a section title, and a quiet label for each group of notes. */
 .section-intro {
   max-width: 60ch;
@@ -714,11 +657,127 @@ main > section > :not(.section-title) {
   text-wrap: pretty;
 }
 
-.season-title {
+.group-title {
   margin-block: 2rem 0.25rem;
   color: var(--text-soft);
   font-size: 0.875rem;
   font-weight: 600;
+}
+
+/* One note per season. Its rounds run in order, so the length of the line shows how far the team got. */
+.season-list {
+  display: grid;
+  gap: 2rem;
+  max-width: 52rem;
+  padding-top: 0.75rem;
+  list-style: none;
+}
+
+/* A wide note tilts far less than a small one. */
+.season-list .season { rotate: -0.2deg; }
+
+.season-title {
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--rule);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.rounds {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.round {
+  position: relative;
+  padding-inline-start: 1.75rem;
+}
+
+/* A dot for each round, filled when it was won. */
+.round::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-start: 0;
+  width: 0.75rem;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+}
+
+.round.is-won::before { background: var(--text); }
+
+/* The thread to the next round. */
+.round:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: 1.25rem -1.25rem;
+  inset-inline-start: 0.375rem;
+  border-inline-start: 1px dashed var(--border);
+}
+
+.round-level,
+.round-detail {
+  color: var(--text-soft);
+  font-size: 0.75rem;
+}
+
+.round-result {
+  margin-block: 0.125rem 0.375rem;
+  font-weight: 600;
+}
+
+/* A first place gets the same filled stamp as the current timeline entry. */
+.is-won .round-result {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* With room to spare, the three levels sit side by side. */
+@media (min-width: 60em) {
+  .rounds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .round {
+    padding-inline-start: 0;
+    padding-block-start: 1.5rem;
+  }
+
+  .round::before { inset-block-start: 0; }
+
+  .round:not(:last-child)::after {
+    inset-block: 0.375rem auto;
+    inset-inline: 0.75rem -1.25rem;
+    border-inline-start: 0;
+    border-block-start: 1px dashed var(--border);
+  }
+}
+
+/* A group that opens a section lines up with the section title. */
+.section-title + .group-title { margin-top: 0; }
+
+.project-icon {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.5rem;
+  list-style: none;
+}
+
+.skill-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /* Hidden by the filter; keeps the rule from being beaten by display values above. */
@@ -736,6 +795,8 @@ main > section > :not(.section-title) {
   align-items: baseline;
   gap: 0.5rem;
   min-height: 2.5rem;
+  /* Keeps a wrapped row apart from the next one. */
+  padding-block: 0.25rem;
 }
 
 .row-note {
@@ -751,6 +812,11 @@ main > section > :not(.section-title) {
   align-items: center;
   min-height: 2rem;
 }
+
+/* A span of years never splits across lines. */
+.date-range { white-space: nowrap; }
+
+.section-intro + .section-intro { margin-top: 0.75rem; }
 
 .section-intro + .rows { margin-top: 1rem; }
 
@@ -817,6 +883,9 @@ main > section > :not(.section-title) {
 /* The hero already says the name, so the header only needs the nav. */
 .home .site-brand { display: none; }
 .home .site-header { justify-content: flex-end; }
+
+/* Lets the three featured notes stay in one row on tablets. */
+.home .project-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 
 /* ---------- Footer ---------- */
 /* A solid line marks the edge of the page's content; dashed and dotted lines sit inside it. */
@@ -966,6 +1035,11 @@ main > section > :not(.section-title) {
 }
 
 @media (max-width: 35em) {
+  /* Keeps the nav on one row down to 320px, so the header doesn't crowd the page. */
+  .site-header { padding-block: 1rem; }
+  .header-end { gap: 0.75rem; }
+  .site-nav ul { column-gap: 1rem; }
+
   .intro { flex-direction: column-reverse; align-items: flex-start; }
 
   /* A 3rem gap under the intro pushes the controls too far from it on a short screen. */
@@ -980,6 +1054,7 @@ main > section > :not(.section-title) {
 /* Fingertips need about 44px; a mouse is fine with the smaller sizes above. */
 @media (pointer: coarse) {
   .site-brand,
+  .button,
   .pgp-download,
   .site-nav a,
   .footer-links a,
