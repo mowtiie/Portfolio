@@ -1,5 +1,24 @@
 [
   {
+    "name": "Writa",
+    "description": "Offline-first Android notes app that syncs to your own Supabase project.",
+    "html_url": "https://github.com/mowtiie/Writa",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "desktop-app",
+      "jetpack-compose",
+      "kotlin",
+      "kotlin-multiplatform",
+      "notes",
+      "room",
+      "self-hosted",
+      "supabase"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-14T21:01:33Z"
+  },
+  {
     "name": "git-tuck",
     "description": "Back up the files you keep out of Git to a private destination of your own",
     "html_url": "https://github.com/mowtiie/git-tuck",
@@ -95,25 +114,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-12-12T22:37:58Z"
-  },
-  {
-    "name": "Writa",
-    "description": "Offline-first Android notes app that syncs to your own Supabase project.",
-    "html_url": "https://github.com/mowtiie/Writa",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "desktop-app",
-      "jetpack-compose",
-      "kotlin",
-      "kotlin-multiplatform",
-      "notes",
-      "room",
-      "self-hosted",
-      "supabase"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-01T20:31:13Z"
   },
   {
     "name": "Resonate",
