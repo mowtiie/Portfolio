@@ -1,22 +1,5 @@
 [
   {
-    "name": "Spinebound",
-    "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
-    "html_url": "https://github.com/mowtiie/Spinebound",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "ebook-reader",
-      "epub-reader",
-      "jeptack-compose",
-      "kotlin",
-      "material3",
-      "readium"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-18T06:05:43Z"
-  },
-  {
     "name": "git-tuck",
     "description": "Back up the files you keep out of Git to a private destination of your own",
     "html_url": "https://github.com/mowtiie/git-tuck",
@@ -32,7 +15,41 @@
       "shell"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-12-15T18:22:51Z"
+    "pushed_at": "2026-12-18T14:21:44Z"
+  },
+  {
+    "name": "Centsation",
+    "description": "A free and open-source offline savings-tracker application for Android.",
+    "html_url": "https://github.com/mowtiie/Centsation",
+    "language": "Java",
+    "topics": [
+      "android",
+      "java",
+      "material3",
+      "offline",
+      "savings-tracker",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 22,
+    "pushed_at": "2026-12-18T14:19:14Z"
+  },
+  {
+    "name": "Spinebound",
+    "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
+    "html_url": "https://github.com/mowtiie/Spinebound",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "ebook-reader",
+      "epub-reader",
+      "jeptack-compose",
+      "kotlin",
+      "material3",
+      "readium"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-18T06:05:43Z"
   },
   {
     "name": "Writa",
@@ -431,23 +448,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-10-10T18:25:40Z"
-  },
-  {
-    "name": "Centsation",
-    "description": "A free and open-source offline savings-tracker application for Android.",
-    "html_url": "https://github.com/mowtiie/Centsation",
-    "language": "Java",
-    "topics": [
-      "android",
-      "java",
-      "material3",
-      "offline",
-      "savings-tracker",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 22,
-    "pushed_at": "2026-07-03T16:42:39Z"
   },
   {
     "name": "Faithful",
