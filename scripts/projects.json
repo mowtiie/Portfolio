@@ -1,23 +1,5 @@
 [
   {
-    "name": "git-tuck",
-    "description": "Back up the files you keep out of Git to a private destination of your own",
-    "html_url": "https://github.com/mowtiie/git-tuck",
-    "language": "Shell",
-    "topics": [
-      "backup",
-      "cli",
-      "developer-tools",
-      "dotfiles",
-      "git",
-      "git-extension",
-      "git-hooks",
-      "shell"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-18T14:21:44Z"
-  },
-  {
     "name": "Centsation",
     "description": "A free and open-source offline savings-tracker application for Android.",
     "html_url": "https://github.com/mowtiie/Centsation",
@@ -32,7 +14,7 @@
       "xml"
     ],
     "stargazers_count": 22,
-    "pushed_at": "2026-12-18T14:19:14Z"
+    "pushed_at": "2026-12-20T03:02:58Z"
   },
   {
     "name": "Spinebound",
@@ -49,7 +31,79 @@
       "readium"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-12-18T06:05:43Z"
+    "pushed_at": "2026-12-19T17:56:00Z"
+  },
+  {
+    "name": "Faithful",
+    "description": "An offline-first and open-source Android application for someone who experience short-term memory or high cognitive load.",
+    "html_url": "https://github.com/mowtiie/Faithful",
+    "language": "Java",
+    "topics": [
+      "android",
+      "java",
+      "material3",
+      "notes",
+      "offline",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-19T12:21:59Z"
+  },
+  {
+    "name": "Faithfully-App",
+    "description": "The Android application for the Faithfully system.",
+    "html_url": "https://github.com/mowtiie/Faithfully-App",
+    "language": "Java",
+    "topics": [
+      "android",
+      "firebase",
+      "firebase-auth",
+      "firebase-storage",
+      "firestore",
+      "java",
+      "material3",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-19T12:21:55Z"
+  },
+  {
+    "name": "Faithfully-Web",
+    "description": "The website for the Faithfully system.",
+    "html_url": "https://github.com/mowtiie/Faithfully-Web",
+    "language": "JavaScript",
+    "topics": [
+      "css",
+      "firebase",
+      "firebase-auth",
+      "firebase-storage",
+      "firestore",
+      "html",
+      "javascript",
+      "website"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-19T12:09:12Z"
+  },
+  {
+    "name": "git-tuck",
+    "description": "Back up the files you keep out of Git to a private destination of your own",
+    "html_url": "https://github.com/mowtiie/git-tuck",
+    "language": "Shell",
+    "topics": [
+      "backup",
+      "cli",
+      "developer-tools",
+      "dotfiles",
+      "git",
+      "git-extension",
+      "git-hooks",
+      "shell"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-18T14:21:44Z"
   },
   {
     "name": "Writa",
@@ -69,43 +123,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-12-15T16:06:36Z"
-  },
-  {
-    "name": "Faithfully-App",
-    "description": "The Android application for the Faithfully system.",
-    "html_url": "https://github.com/mowtiie/Faithfully-App",
-    "language": "Java",
-    "topics": [
-      "android",
-      "firebase",
-      "firebase-auth",
-      "firebase-storage",
-      "firestore",
-      "java",
-      "material3",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-13T15:29:37Z"
-  },
-  {
-    "name": "Faithfully-Web",
-    "description": "The website for the Faithfully system.",
-    "html_url": "https://github.com/mowtiie/Faithfully-Web",
-    "language": "JavaScript",
-    "topics": [
-      "css",
-      "firebase",
-      "firebase-auth",
-      "firebase-storage",
-      "firestore",
-      "html",
-      "javascript",
-      "website"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-13T15:29:34Z"
   },
   {
     "name": "Mesgard",
@@ -448,22 +465,5 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-10-10T18:25:40Z"
-  },
-  {
-    "name": "Faithful",
-    "description": "An offline-first and open-source Android application for someone who experience short-term memory or high cognitive load.",
-    "html_url": "https://github.com/mowtiie/Faithful",
-    "language": "Java",
-    "topics": [
-      "android",
-      "java",
-      "material3",
-      "notes",
-      "offline",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-06-11T10:59:11Z"
   }
 ]
