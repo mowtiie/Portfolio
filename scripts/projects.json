@@ -1,5 +1,24 @@
 [
   {
+    "name": "Writa",
+    "description": "Offline-first Android notes app that syncs to your own Supabase project.",
+    "html_url": "https://github.com/mowtiie/Writa",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "desktop-app",
+      "jetpack-compose",
+      "kotlin",
+      "kotlin-multiplatform",
+      "notes",
+      "room",
+      "self-hosted",
+      "supabase"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-21T13:28:49Z"
+  },
+  {
     "name": "Centsation",
     "description": "A free and open-source offline savings-tracker application for Android.",
     "html_url": "https://github.com/mowtiie/Centsation",
@@ -104,25 +123,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-12-18T14:21:44Z"
-  },
-  {
-    "name": "Writa",
-    "description": "Offline-first Android notes app that syncs to your own Supabase project.",
-    "html_url": "https://github.com/mowtiie/Writa",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "desktop-app",
-      "jetpack-compose",
-      "kotlin",
-      "kotlin-multiplatform",
-      "notes",
-      "room",
-      "self-hosted",
-      "supabase"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-15T16:06:36Z"
   },
   {
     "name": "Mesgard",
