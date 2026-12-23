@@ -1,5 +1,42 @@
 [
   {
+    "name": "Spinebound",
+    "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
+    "html_url": "https://github.com/mowtiie/Spinebound",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "ebook-reader",
+      "epub-reader",
+      "jeptack-compose",
+      "kotlin",
+      "material3",
+      "readium"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-23T12:30:24Z"
+  },
+  {
+    "name": "Barangay-RMS",
+    "description": "Census records and e-services portal for Barangay Balibago, Lian, Batangas. PHP, MySQL and vanilla JavaScript. BSIT capstone.",
+    "html_url": "https://github.com/mowtiie/Barangay-RMS",
+    "language": "PHP",
+    "topics": [
+      "barangay",
+      "capstone-project",
+      "census",
+      "css",
+      "e-government",
+      "javascript",
+      "mysql",
+      "paymongo",
+      "php",
+      "records-management"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-23T12:07:26Z"
+  },
+  {
     "name": "Writa",
     "description": "Offline-first Android notes app that syncs to your own Supabase project.",
     "html_url": "https://github.com/mowtiie/Writa",
@@ -16,7 +53,7 @@
       "supabase"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-12-21T15:21:29Z"
+    "pushed_at": "2026-12-23T11:14:56Z"
   },
   {
     "name": "Centsation",
@@ -34,23 +71,6 @@
     ],
     "stargazers_count": 22,
     "pushed_at": "2026-12-20T03:02:58Z"
-  },
-  {
-    "name": "Spinebound",
-    "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
-    "html_url": "https://github.com/mowtiie/Spinebound",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "ebook-reader",
-      "epub-reader",
-      "jeptack-compose",
-      "kotlin",
-      "material3",
-      "readium"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-19T17:56:00Z"
   },
   {
     "name": "Faithful",
@@ -174,22 +194,6 @@
     ],
     "stargazers_count": 1,
     "pushed_at": "2026-11-28T19:02:00Z"
-  },
-  {
-    "name": "Barangay-RMS",
-    "description": "Web-based Census Record Management System with an E-Services Portal",
-    "html_url": "https://github.com/mowtiie/Barangay-RMS",
-    "language": "PHP",
-    "topics": [
-      "css",
-      "javascript",
-      "mysql",
-      "php",
-      "rms",
-      "website"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-11-26T22:23:50Z"
   },
   {
     "name": "Neovim-Config",
