@@ -1,5 +1,22 @@
 [
   {
+    "name": "FeedIt",
+    "description": "A free and open-source RSS Feed application for Android.",
+    "html_url": "https://github.com/mowtiie/FeedIt",
+    "language": "Java",
+    "topics": [
+      "android",
+      "feed-reader",
+      "material3",
+      "rss",
+      "rss-feed",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-28T14:21:39Z"
+  },
+  {
     "name": "Spinebound",
     "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
     "html_url": "https://github.com/mowtiie/Spinebound",
@@ -14,7 +31,7 @@
       "readium"
     ],
     "stargazers_count": 1,
-    "pushed_at": "2026-12-23T12:30:24Z"
+    "pushed_at": "2026-12-28T13:23:14Z"
   },
   {
     "name": "Barangay-RMS",
@@ -160,23 +177,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-12-13T11:37:11Z"
-  },
-  {
-    "name": "FeedIt",
-    "description": "A free and open-source RSS Feed application for Android.",
-    "html_url": "https://github.com/mowtiie/FeedIt",
-    "language": "Java",
-    "topics": [
-      "android",
-      "feed-reader",
-      "material3",
-      "rss",
-      "rss-feed",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-13T08:28:50Z"
   },
   {
     "name": "Resonate",
