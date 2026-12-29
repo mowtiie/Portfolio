@@ -1,5 +1,57 @@
 [
   {
+    "name": "Dearest",
+    "description": "A free and open-source offline journaling application for Android.",
+    "html_url": "https://github.com/mowtiie/Dearest",
+    "language": "Java",
+    "topics": [
+      "android",
+      "diary",
+      "java",
+      "journal",
+      "material3",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 2,
+    "pushed_at": "2026-12-29T08:28:18Z"
+  },
+  {
+    "name": "Centsation",
+    "description": "A free and open-source offline savings-tracker application for Android.",
+    "html_url": "https://github.com/mowtiie/Centsation",
+    "language": "Java",
+    "topics": [
+      "android",
+      "java",
+      "material3",
+      "offline",
+      "savings-tracker",
+      "sqlite",
+      "xml"
+    ],
+    "stargazers_count": 22,
+    "pushed_at": "2026-12-29T07:32:32Z"
+  },
+  {
+    "name": "Flashback",
+    "description": "Free, open-source, offline-first flashcard app for Android.",
+    "html_url": "https://github.com/mowtiie/Flashback",
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "education",
+      "flashcards",
+      "jetpack-compose",
+      "kotlin",
+      "material3",
+      "room-database",
+      "spaced-repetition"
+    ],
+    "stargazers_count": 0,
+    "pushed_at": "2026-12-29T06:32:41Z"
+  },
+  {
     "name": "FeedIt",
     "description": "A free and open-source RSS Feed application for Android.",
     "html_url": "https://github.com/mowtiie/FeedIt",
@@ -7,6 +59,7 @@
     "topics": [
       "android",
       "feed-reader",
+      "java",
       "material3",
       "rss",
       "rss-feed",
@@ -14,7 +67,7 @@
       "xml"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-12-28T14:21:39Z"
+    "pushed_at": "2026-12-28T16:46:38Z"
   },
   {
     "name": "Spinebound",
@@ -71,23 +124,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-12-23T11:14:56Z"
-  },
-  {
-    "name": "Centsation",
-    "description": "A free and open-source offline savings-tracker application for Android.",
-    "html_url": "https://github.com/mowtiie/Centsation",
-    "language": "Java",
-    "topics": [
-      "android",
-      "java",
-      "material3",
-      "offline",
-      "savings-tracker",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 22,
-    "pushed_at": "2026-12-20T03:02:58Z"
   },
   {
     "name": "Faithful",
@@ -297,24 +333,6 @@
     "pushed_at": "2026-11-04T12:20:07Z"
   },
   {
-    "name": "Flashback",
-    "description": "Free, open-source, offline-first flashcard app for Android.",
-    "html_url": "https://github.com/mowtiie/Flashback",
-    "language": "Kotlin",
-    "topics": [
-      "android",
-      "education",
-      "flashcards",
-      "jetpack-compose",
-      "kotlin",
-      "material3",
-      "room-database",
-      "spaced-repetition"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-11-03T05:36:47Z"
-  },
-  {
     "name": "IReport",
     "description": "Android app for reporting community issues like damaged roads, trash and broken streetlights, with resident, admin and field worker roles.",
     "html_url": "https://github.com/mowtiie/IReport",
@@ -348,23 +366,6 @@
     ],
     "stargazers_count": 0,
     "pushed_at": "2026-10-28T08:04:48Z"
-  },
-  {
-    "name": "Dearest",
-    "description": "A free and open-source offline journaling application for Android.",
-    "html_url": "https://github.com/mowtiie/Dearest",
-    "language": "Java",
-    "topics": [
-      "android",
-      "diary",
-      "java",
-      "journal",
-      "material3",
-      "sqlite",
-      "xml"
-    ],
-    "stargazers_count": 2,
-    "pushed_at": "2026-10-28T05:38:23Z"
   },
   {
     "name": "Saleling",
