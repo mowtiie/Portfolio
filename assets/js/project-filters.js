@@ -33,12 +33,12 @@ if (filterBar) {
     }
   }
 
-  function updatePills(selection) {
+  function updateButtons(selection) {
     for (const filter of filters) {
-      const pill = filter.querySelector('.pill');
-      const badge = pill.querySelector('.pill-count');
+      const button = filter.querySelector('.filter-button');
+      const badge = button.querySelector('.filter-count');
       const selectedCount = selection[filter.querySelector('input').dataset.group].size;
-      pill.toggleAttribute('data-active', selectedCount > 0);
+      button.toggleAttribute('data-active', selectedCount > 0);
       badge.hidden = selectedCount === 0;
       badge.textContent = selectedCount;
 
@@ -61,7 +61,7 @@ if (filterBar) {
     // A group with nothing left to show would leave its heading alone on the page.
     for (const group of projectGroups) group.hidden = !group.querySelector('.project:not([hidden])');
     updateOptions(selection);
-    updatePills(selection);
+    updateButtons(selection);
     main.toggleAttribute('data-platform-filtered', selection.platform.size === 1);
 
     const shownCount = projects.filter((project) => !project.hidden).length;
@@ -80,7 +80,7 @@ if (filterBar) {
   }
 
   function setMenuOpen(filter, isOpen) {
-    filter.querySelector('.pill').setAttribute('aria-expanded', String(isOpen));
+    filter.querySelector('.filter-button').setAttribute('aria-expanded', String(isOpen));
     filter.querySelector('.menu').hidden = !isOpen;
   }
 
@@ -89,10 +89,10 @@ if (filterBar) {
   }
 
   filterBar.addEventListener('click', (event) => {
-    const pill = event.target.closest('.filter .pill');
-    if (pill) {
-      const filter = pill.closest('.filter');
-      const isOpening = pill.getAttribute('aria-expanded') !== 'true';
+    const button = event.target.closest('.filter .filter-button');
+    if (button) {
+      const filter = button.closest('.filter');
+      const isOpening = button.getAttribute('aria-expanded') !== 'true';
       closeMenus(filter);
       setMenuOpen(filter, isOpening);
     }
@@ -114,7 +114,7 @@ if (filterBar) {
     const filter = event.target.closest('.filter');
     if (!filter || filter.querySelector('.menu').hidden) return;
     setMenuOpen(filter, false);
-    filter.querySelector('.pill').focus();
+    filter.querySelector('.filter-button').focus();
   });
 
   // Tabbing out of a menu closes it. A click on its own label moves focus to nowhere for a moment,

@@ -105,7 +105,7 @@ function listCompetition({ name, role, years }) {
 }
 
 const renderSkills = (groups) => groups.map(({ group, items }) =>
-  `<p><b>${escapeHtml(capitalize(group))}:</b> ${escapeHtml(items.map(({ name }) => name).join(', '))}</p>`).join('');
+  `<p><b>${escapeHtml(capitalize(group))}:</b> ${escapeHtml(items.join(', '))}</p>`).join('');
 
 const renderCredentials = (entries) => entries.map(({ title, issuer, date }) =>
   renderEntry(title, issuer, formatMonth(date))).join('');

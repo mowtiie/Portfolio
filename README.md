@@ -29,7 +29,7 @@ node scripts/update-projects.mjs
 
 This needs Node 18 or newer. It fetches the repos, saves them to `data/projects.json`, and rewrites the project lists in `projects/index.html` and `index.html`. The featured projects and their text are in `data/featured-projects.json`, with screenshots in `assets/images/projects/`.
 
-Each project's icon is picked by name in `PROJECT_ICONS` in the script, from the symbols in `assets/icons/symbols.svg`. A repo that isn't listed gets its platform's icon. The skills list on the home page comes from `data/profile.json`.
+The skills list on the home page comes from `data/profile.json`.
 
 To re-render from the saved data without calling the API:
 
@@ -59,4 +59,4 @@ This builds `documents/resume.pdf` and `documents/cv.pdf` with the installed Chr
 
 ## License
 
-[MIT](./LICENSE)
+The source code is [MIT](./LICENSE) licensed. The text, images, resume, CV and personal details are all rights reserved.

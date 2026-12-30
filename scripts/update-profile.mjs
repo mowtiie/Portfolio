@@ -35,7 +35,6 @@ const renderPeriod = (start, end, render) => `${render(start)}–${end ? render(
 function renderRow(label, detail, detailClass = 'row-detail date-range') {
   return `        <li>
           <span>${label}</span>
-          <span class="leader" aria-hidden="true"></span>
           <span class="${detailClass}">${detail}</span>
         </li>`;
 }
@@ -75,12 +74,13 @@ function renderEducation(schools) {
 }
 
 function renderSkills(groups) {
-  const lists = groups.map(({ group, items }) => `      <h3 class="skill-group-title">${escapeHtml(group)}</h3>
-      <ul class="skill-list" role="list">
-${items.map(({ name, icon }) =>
-    `        <li><svg width="18" height="18" aria-hidden="true"><use href="/assets/icons/symbols.svg#${icon}"/></svg>${escapeHtml(name)}</li>`).join('\n')}
-      </ul>`);
-  return renderSection('skills', 'skills', lists.join('\n'));
+  const rows = groups.map(({ group, items }) => `        <div class="skill-group">
+          <dt class="skill-group-title">${escapeHtml(group)}</dt>
+          <dd>${escapeHtml(items.join(', '))}</dd>
+        </div>`);
+  return renderSection('skills', 'skills', `      <dl>
+${rows.join('\n')}
+      </dl>`);
 }
 
 // The record lists each kind of win once, with the years it happened, lowest level first.
@@ -134,7 +134,7 @@ function renderAwardYear({ year, app, rounds }) {
     const name = app.url ? renderExternalLink(app.url, app.name) : escapeHtml(app.name ?? '');
     built = `\n          <p class="award-year-app">We built ${name ? `${name}, ` : ''}${escapeHtml(app.description)}.</p>`;
   }
-  return `        <li class="award-year taped-card">
+  return `        <li class="award-year">
           <h3 class="award-year-title">${year}</h3>${built}
           <ol class="rounds" role="list">
 ${rounds.map(renderRound).join('\n')}

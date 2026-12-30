@@ -52,43 +52,43 @@
     {
       "group": "languages",
       "items": [
-        { "name": "Java", "icon": "java" },
-        { "name": "Kotlin", "icon": "kotlin" },
-        { "name": "Python", "icon": "python" },
-        { "name": "PHP", "icon": "php" },
-        { "name": "C#", "icon": "code" },
-        { "name": "JavaScript", "icon": "javascript" },
-        { "name": "HTML", "icon": "code" },
-        { "name": "CSS", "icon": "code" }
+        "Java",
+        "Kotlin",
+        "Python",
+        "PHP",
+        "C#",
+        "JavaScript",
+        "HTML",
+        "CSS"
       ]
     },
     {
       "group": "frameworks and libraries",
       "items": [
-        { "name": "Jetpack Compose", "icon": "compose" },
-        { "name": "Material 3", "icon": "material" },
-        { "name": "Room", "icon": "database" },
-        { "name": "ASP.NET Core", "icon": "dotnet" },
-        { "name": "Windows Forms", "icon": "window" },
-        { "name": "GTK4", "icon": "gtk" },
-        { "name": "discord.py", "icon": "chat" }
+        "Jetpack Compose",
+        "Material 3",
+        "Room",
+        "ASP.NET Core",
+        "Windows Forms",
+        "GTK4",
+        "discord.py"
       ]
     },
     {
       "group": "databases and backend",
       "items": [
-        { "name": "SQLite", "icon": "sqlite" },
-        { "name": "MySQL", "icon": "mysql" },
-        { "name": "SQL Server", "icon": "database" },
-        { "name": "Supabase", "icon": "supabase" },
-        { "name": "Firebase", "icon": "firebase" }
+        "SQLite",
+        "MySQL",
+        "SQL Server",
+        "Supabase",
+        "Firebase"
       ]
     },
     {
       "group": "tools",
       "items": [
-        { "name": "Git", "icon": "terminal" },
-        { "name": "Docker", "icon": "docker" }
+        "Git",
+        "Docker"
       ]
     }
   ],
