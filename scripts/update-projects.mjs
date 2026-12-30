@@ -291,7 +291,11 @@ ${renderFilter('language', 'Language', languageEntries, labels)}
       </div>
       <p class="filter-status" role="status">${projects.length} projects</p>
       <p class="filter-empty" hidden>No projects match those filters. <button type="button" class="filter-clear">Clear filters</button></p>
-      ${renderGroup('featured', 'project-list', pickFeatured(projects).map((project, index) => renderFeatured(project, index, 'h3')))}
+      ${renderGroup('featured', 'project-list', pickFeatured(projects).map((project, index) => {
+        const card = renderFeatured(project, index, 'h3');
+        // Here the first screenshot is the largest thing in the first view.
+        return index === 0 ? card.replace('<img ', '<img fetchpriority="high" ') : card;
+      }))}
       ${renderGroup('more projects', 'project-rows', otherProjects(projects).map(renderRow))}`;
 }
 
