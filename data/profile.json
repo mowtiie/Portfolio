@@ -1,0 +1,99 @@
+{
+  "experience": [],
+  "certifications": [],
+  "awards": [],
+  "competitions": [
+    {
+      "id": "codefest",
+      "name": "codefest",
+      "summary": "Codefest, the Android app hackathon at STI's Tagisan ng Talino",
+      "role": "I led my team every year, wrote most of the code and designed the UI.",
+      "intro": [
+        "Codefest is the Android app hackathon at STI's Tagisan ng Talino. Teams of two or three build a working app in Java or Kotlin, and winners advance from local to cluster to national. I led my team every academic year, wrote most of the code and designed the UI.",
+        "In the 2026–27 local and cluster rounds, teams have six hours and are scored on functionality (40%), general appeal (35%) and performance (25%)."
+      ],
+      "years": [
+        {
+          "year": "2026–27",
+          "app": { "name": "Ticketree", "url": "https://github.com/mowtiie/Ticketree", "description": "a ticketing app" },
+          "rounds": [
+            { "level": "local", "result": "Champion", "date": "2026-09-25", "venue": "STI College Balayan" },
+            { "level": "cluster", "result": "2nd Runner-Up", "date": "2026-10-30", "venue": "STI Academic Center Calamba" }
+          ]
+        },
+        {
+          "year": "2025–26",
+          "app": { "name": "CarGrab", "description": "a simulated ride-hailing app" },
+          "rounds": [
+            { "level": "local", "result": "Champion", "date": "2026-03-12", "venue": "STI College Balayan" },
+            { "level": "cluster", "result": "2nd Runner-Up", "date": "2026-04-17", "venue": "STI College Batangas" }
+          ]
+        },
+        {
+          "year": "2024–25",
+          "app": { "description": "an apparel e-commerce app" },
+          "rounds": [
+            { "level": "local", "result": "Champion", "date": "2025-03-03", "venue": "STI College Balayan" },
+            { "level": "cluster", "result": "Champion", "date": "2025-04-04", "venue": "STI College Las Piñas" },
+            { "level": "national", "result": "Qualifier", "date": "2025-05-15", "venue": "STI College Ortigas-Cainta" }
+          ]
+        },
+        {
+          "year": "2023–24",
+          "app": { "description": "a student task tracker" },
+          "rounds": [
+            { "level": "local", "result": "2nd Runner-Up", "date": "2024-03-20", "venue": "STI College Balayan" }
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "languages",
+      "items": [
+        { "name": "Java", "icon": "java" },
+        { "name": "Kotlin", "icon": "kotlin" },
+        { "name": "Python", "icon": "python" },
+        { "name": "PHP", "icon": "php" },
+        { "name": "C#", "icon": "code" },
+        { "name": "JavaScript", "icon": "javascript" },
+        { "name": "HTML", "icon": "code" },
+        { "name": "CSS", "icon": "code" }
+      ]
+    },
+    {
+      "group": "frameworks and libraries",
+      "items": [
+        { "name": "Jetpack Compose", "icon": "compose" },
+        { "name": "Material 3", "icon": "material" },
+        { "name": "Room", "icon": "database" },
+        { "name": "ASP.NET Core", "icon": "dotnet" },
+        { "name": "Windows Forms", "icon": "window" },
+        { "name": "GTK4", "icon": "gtk" },
+        { "name": "discord.py", "icon": "chat" }
+      ]
+    },
+    {
+      "group": "databases and backend",
+      "items": [
+        { "name": "SQLite", "icon": "sqlite" },
+        { "name": "MySQL", "icon": "mysql" },
+        { "name": "SQL Server", "icon": "database" },
+        { "name": "Supabase", "icon": "supabase" },
+        { "name": "Firebase", "icon": "firebase" }
+      ]
+    },
+    {
+      "group": "tools",
+      "items": [
+        { "name": "Git", "icon": "terminal" },
+        { "name": "Docker", "icon": "docker" }
+      ]
+    }
+  ],
+  "education": [
+    { "title": "BS Information Technology", "school": "STI College Balayan", "start": 2023, "end": null },
+    { "title": "Senior high school, Information and Communications Technology (ICT)", "school": "Saint Claire Academy", "start": 2021, "end": 2023 }
+  ]
+}

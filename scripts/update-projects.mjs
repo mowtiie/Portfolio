@@ -8,6 +8,7 @@
 // in index.html with the featured work.
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { escapeHtml, NEW_TAB_NOTE, replaceBlock } from './lib/html.mjs';
 
 const USER = 'mowtiie';
 const PROJECTS_PAGE = new URL('../projects/index.html', import.meta.url);
@@ -81,9 +82,6 @@ const PILL_ICONS = {
   language: renderPillIcon('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'),
 };
 
-const escapeHtml = (text) =>
-  text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
 const slugify = (text) =>
   text.toLowerCase().replace(/#/g, '-sharp').replace(/\+/g, '-plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -149,8 +147,6 @@ function toProject(repo) {
 function renderIcon({ name }, { symbol }) {
   return `<svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/assets/icons/symbols.svg#${PROJECT_ICONS[name] ?? symbol}"/></svg>`;
 }
-
-const NEW_TAB_NOTE = '<span class="visually-hidden"> (opens in a new tab)</span>';
 
 function renderName({ name, html_url }, heading) {
   return `<${heading} class="project-name"><a href="${html_url}" target="_blank" rel="noopener">${escapeHtml(name)}${NEW_TAB_NOTE}</a></${heading}>`;
@@ -281,19 +277,11 @@ ${pickFeatured(projects).map((project, index) => renderFeatured(project, index, 
       <p class="section-more"><a href="/projects/">All ${projects.length} projects</a></p>`;
 }
 
-async function replaceBlock(file, name, content) {
-  const start = `<!-- ${name}:start -->`;
-  const end = `<!-- ${name}:end -->`;
-  const html = await readFile(file, 'utf8');
-  const startIndex = html.indexOf(start);
-  const endIndex = html.indexOf(end);
-  if (startIndex === -1 || endIndex === -1) {
-    throw new Error(`Add ${start} and ${end} markers to ${file.pathname} first.`);
-  }
-  await writeFile(file, `${html.slice(0, startIndex + start.length)}\n      ${content}\n      ${html.slice(endIndex)}`);
+async function writeBlock(file, name, content) {
+  await writeFile(file, replaceBlock(await readFile(file, 'utf8'), name, content));
 }
 
 const projects = (await loadRepos()).map(toProject);
-await replaceBlock(PROJECTS_PAGE, 'projects', renderProjectsBlock(projects));
-await replaceBlock(HOME_PAGE, 'featured', renderFeaturedBlock(projects));
+await writeBlock(PROJECTS_PAGE, 'projects', renderProjectsBlock(projects));
+await writeBlock(HOME_PAGE, 'featured', renderFeaturedBlock(projects));
 console.log(`Wrote ${projects.length} projects`);

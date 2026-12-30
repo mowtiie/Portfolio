@@ -29,7 +29,7 @@ node scripts/update-projects.mjs
 
 This needs Node 18 or newer. It fetches the repos, saves them to `data/projects.json`, and rewrites the project lists in `projects/index.html` and `index.html`. The featured projects and their text are in `data/featured-projects.json`, with screenshots in `assets/images/projects/`.
 
-Each project's icon is picked by name in `PROJECT_ICONS` in the script, from the symbols in `assets/icons/symbols.svg`. A repo that isn't listed gets its platform's icon. The skills list on the home page is plain HTML in `index.html`.
+Each project's icon is picked by name in `PROJECT_ICONS` in the script, from the symbols in `assets/icons/symbols.svg`. A repo that isn't listed gets its platform's icon. The skills list on the home page comes from `data/profile.json`.
 
 To re-render from the saved data without calling the API:
 
@@ -38,6 +38,16 @@ node scripts/update-projects.mjs --cached
 ```
 
 A daily GitHub Actions workflow (`.github/workflows/update-projects.yml`) runs the script and commits any change, which redeploys the site.
+
+## Personal facts
+
+Experience, certifications, awards, skills and education are kept in `data/profile.json`. Write them into the pages with:
+
+```bash
+node scripts/update-profile.mjs
+```
+
+A section with no entries isn't shown. Entries are listed in the order they appear in the file, so add new ones at the top. `--check` fails when a page no longer matches the data.
 
 ## License
 
