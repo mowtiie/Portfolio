@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="This page does not exist.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply a stored override before first paint (prevents a flash of the wrong scheme).
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+  <title>Page not found | Vrixzandro Eliponga</title>
+
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="expect" href="#main" blocking="render">
+  <script src="/script.js" defer></script>
+
+  <script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "selector_matches": "[download]" } }] }, "eagerness": "eager" }],
+    "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "selector_matches": "[download]" } }] }, "eagerness": "moderate" }]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header wrap">
+    <a class="site-brand" href="/">Vrixzandro Eliponga</a>
+    <div class="header-end">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/projects/">projects</a></li>
+          <li><a href="/awards/">awards</a></li>
+          <li><a href="/#contact">contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <span class="if-light">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="visually-hidden">Switch to dark theme</span>
+        </span>
+        <span class="if-dark">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span class="visually-hidden">Switch to light theme</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1 class="page-title">not found</h1>
+    <p class="lede">That page doesn't exist. Go to the <a href="/">home page</a> or see my <a href="/projects/">projects</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 Vrixzandro Eliponga</p>
+      <p class="footer-links">
+        <a href="https://github.com/mowtiie/Portfolio" target="_blank" rel="noopener">View the source<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
