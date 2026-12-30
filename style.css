@@ -92,7 +92,7 @@ body {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* Keep fallback monospace fonts the same width as JetBrains Mono to avoid a layout shift on swap. */
   font-size-adjust: ch-width from-font;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -232,7 +232,7 @@ main {
 }
 
 .hero-title {
-  font-size: clamp(3rem, 1rem + 10vw, 7.5rem);
+  font-size: clamp(2.5rem, 1rem + 6vw, 5.5rem);
 }
 
 .lede {
@@ -325,79 +325,6 @@ main > section > :not(.section-title) {
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* ---------- Timeline ---------- */
-/* A stitched thread runs down the page, with an entry hanging off it at each dot. */
-.timeline {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding-inline-start: 1.75rem;
-  list-style: none;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  inset-block: 0.5rem 0;
-  inset-inline-start: 0.375rem;
-  border-inline-start: 1px dashed var(--border);
-  /* The thread fades out at the bottom, because the story isn't finished. */
-  mask-image: linear-gradient(to bottom, #000 80%, transparent);
-}
-
-.timeline li {
-  position: relative;
-  padding-block-end: 2.5rem;
-}
-
-.timeline li::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0.45rem;
-  inset-inline-start: -1.75rem;
-  width: 0.75rem;
-  aspect-ratio: 1;
-  border: 1.5px solid var(--text);
-  border-radius: 50%;
-  background: var(--bg);
-}
-
-/* Where I am now: a filled dot with a ring. */
-.timeline li.is-now::before {
-  background: var(--text);
-  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--border);
-}
-
-/* The date is a little stamp above each entry. */
-.timeline-date {
-  display: inline-block;
-  margin-bottom: 0.375rem;
-  padding: 0.125rem 0.625rem;
-  border: 1px dashed var(--border);
-  border-radius: 999px;
-  color: var(--text-soft);
-  font-size: 0.75rem;
-}
-
-.is-now .timeline-date {
-  border-style: solid;
-  border-color: var(--text);
-  background: var(--text);
-  color: var(--bg);
-}
-
-.timeline-title {
-  font-size: inherit;
-  font-weight: 600;
-}
-
-.timeline-text {
-  max-width: 52ch;
-  color: var(--text-soft);
-  font-size: 0.875rem;
-  text-wrap: pretty;
 }
 
 /* ---------- Projects ---------- */
@@ -565,7 +492,7 @@ main > section > :not(.section-title) {
 /* Sticky notes: one for each project and each competition season. */
 .project-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
   gap: 2rem 1.5rem;
   /* Room for the tape that sticks out above the first row. */
   padding-top: 0.75rem;
@@ -618,7 +545,7 @@ main > section > :not(.section-title) {
 
 .project-name a:focus-visible { outline: none; }
 
-.project:has(a:focus-visible) {
+.project:has(.project-name a:focus-visible) {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
@@ -635,20 +562,73 @@ main > section > :not(.section-title) {
   /* Pushes the details to the bottom edge, so notes in a row line up. */
   margin-top: auto;
   padding-top: 0.75rem;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--text-soft);
 }
 
 .meta-language:empty,
 .meta-stars:empty { display: none; }
 
+.meta-downloads,
 .meta-stars.is-starred {
   color: var(--text);
   font-weight: 600;
 }
 
-/* With a single platform chosen, every note would show the same platform. */
-.project-list[data-platform-filtered] .meta-platform { display: none; }
+/* With a single platform chosen, every project would show the same platform. */
+[data-platform-filtered] .meta-platform { display: none; }
+
+/* A screenshot taped up with each featured project. */
+.project-shot {
+  inline-size: 100%;
+  block-size: auto;
+  margin-bottom: 0.625rem;
+  border: 1px solid var(--rule);
+}
+
+.project-stack {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Above the card's stretched link, so it can be clicked on its own. */
+.project-demo {
+  position: relative;
+  z-index: 1;
+  color: var(--text);
+}
+
+.group-heading {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.project-group + .project-group { margin-top: 3.5rem; }
+
+/* Everything else is a quiet list, quick to scan. */
+.project-rows {
+  border-top: 1px dashed var(--rule);
+  list-style: none;
+}
+
+.project-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) minmax(0, 18rem);
+  gap: 0.25rem 1rem;
+  padding: 1rem 0.5rem;
+  border-bottom: 1px dotted var(--rule);
+}
+
+.project-row:hover { background: var(--surface); }
+
+.project-row .project-meta {
+  align-content: start;
+  justify-content: end;
+  margin: 0;
+  padding: 0;
+}
 
 /* A short line of context under a section title, and a quiet label for each group of notes. */
 .section-intro {
@@ -724,16 +704,21 @@ main > section > :not(.section-title) {
   font-size: 0.75rem;
 }
 
+/* Every placement is a stamp: outlined, or filled for first place. */
 .round-result {
+  display: inline-block;
   margin-block: 0.125rem 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   font-weight: 600;
 }
 
-/* A first place gets the same filled stamp as the current timeline entry. */
+.round-level,
+.round-detail { display: block; }
+
 .is-won .round-result {
-  display: inline-block;
-  padding: 0.125rem 0.625rem;
-  border-radius: 999px;
+  border-color: var(--text);
   background: var(--text);
   color: var(--bg);
 }
@@ -818,7 +803,7 @@ main > section > :not(.section-title) {
 
 .section-intro + .section-intro { margin-top: 0.75rem; }
 
-.section-intro + .rows { margin-top: 1rem; }
+.section-intro + .rows { margin-top: 1.5rem; }
 
 .section-more {
   margin-top: 1.5rem;
@@ -826,17 +811,6 @@ main > section > :not(.section-title) {
 }
 
 /* ---------- Contact ---------- */
-.contact-intro {
-  margin-bottom: 1.5rem;
-}
-
-.contact-intro p {
-  max-width: 34ch;
-  margin-bottom: 1.5rem;
-  color: var(--text-soft);
-  text-wrap: pretty;
-}
-
 .button {
   display: inline-block;
   padding: 0.375rem 0.875rem;
@@ -875,7 +849,8 @@ main > section > :not(.section-title) {
 
 .pgp-download {
   display: inline-block;
-  margin-top: 0.75rem;
+  margin-block-start: 0.75rem;
+  margin-inline-end: 1.5rem;
   font-size: 0.8125rem;
 }
 
@@ -883,9 +858,6 @@ main > section > :not(.section-title) {
 /* The hero already says the name, so the header only needs the nav. */
 .home .site-brand { display: none; }
 .home .site-header { justify-content: flex-end; }
-
-/* Lets the three featured notes stay in one row on tablets. */
-.home .project-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 
 /* ---------- Footer ---------- */
 /* A solid line marks the edge of the page's content; dashed and dotted lines sit inside it. */
@@ -934,6 +906,7 @@ main > section > :not(.section-title) {
   z-index: 1;
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-block-size: 2.75rem;
   padding-inline: 1.125rem;
   /* Inverted, like the main button, so it stands out from the notes and text behind it. */
@@ -1035,19 +1008,53 @@ main > section > :not(.section-title) {
 }
 
 @media (max-width: 35em) {
-  /* Keeps the nav on one row down to 320px, so the header doesn't crowd the page. */
   .site-header { padding-block: 1rem; }
   .header-end { gap: 0.75rem; }
   .site-nav ul { column-gap: 1rem; }
 
-  .intro { flex-direction: column-reverse; align-items: flex-start; }
+  /* The name and the nav don't fit one row, so the nav gets its own, under the name and theme toggle. */
+  body:not(.home) .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    .header-end { display: contents; }
+    .site-nav { grid-row: 2; grid-column: 1 / -1; }
+    .theme-toggle { grid-row: 1; grid-column: 2; }
+  }
+
+  /* The name comes first; the avatar follows the text. */
+  .intro { flex-direction: column; align-items: flex-start; }
+
+  .back-to-top {
+    justify-content: center;
+    inline-size: 2.75rem;
+    padding: 0;
+  }
+
+  .back-to-top-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
   /* A 3rem gap under the intro pushes the controls too far from it on a short screen. */
   .lede { margin-bottom: 2rem; }
 
   /* On a phone the menus span the whole filter row, so they never run off the screen. */
+  .project-row { grid-template-columns: 1.75rem minmax(0, 1fr); }
+  .project-row .project-meta { grid-column: 2; justify-content: start; }
+
   .filter { position: static; }
   .menu { inset-inline: 0; inline-size: auto; min-inline-size: 0; }
+}
+
+/* The smallest phones: a slightly smaller nav stays on one row beside the theme toggle. */
+@media (max-width: 22em) {
+  .site-nav { font-size: 0.875rem; }
+  .site-nav ul { column-gap: 0.75rem; }
 }
 
 /* ---------- Touch screens ---------- */
@@ -1061,6 +1068,7 @@ main > section > :not(.section-title) {
   .rows a,
   .intro-links a,
   .section-more a,
+  .project-demo,
   .filter-reset:not([hidden]),
   .filter-clear {
     display: inline-flex;

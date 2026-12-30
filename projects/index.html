@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apps and tools built by Vrixzandro Eliponga: Android apps, web and desktop apps, command-line tools and a Discord bot.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Lets the filter controls take up their space from the first paint, so nothing jumps.
+    document.documentElement.classList.add('js');
+    // Apply a stored override before first paint (prevents a flash of the wrong scheme).
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
+  <title>Projects by Vrixzandro Eliponga</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vrixzandro Eliponga">
+  <meta property="og:title" content="Projects by Vrixzandro Eliponga">
+  <meta property="og:description" content="Apps and tools built by Vrixzandro Eliponga: Android apps, web and desktop apps, command-line tools and a Discord bot.">
+  <meta property="og:url" content="https://www.mowtiie.cc/projects/">
+  <meta property="og:image" content="https://www.mowtiie.cc/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.mowtiie.cc/projects/">
+
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="expect" href="#main" blocking="render">
+  <script src="/script.js" defer></script>
+  <script src="/projects.js" defer></script>
+
+  <script type="speculationrules">
+  {
+    "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "selector_matches": "[download]" } }] }, "eagerness": "eager" }],
+    "prerender": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "selector_matches": "[download]" } }] }, "eagerness": "moderate" }]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header wrap">
+    <a class="site-brand" href="/">Vrixzandro Eliponga</a>
+    <div class="header-end">
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/projects/" aria-current="page">projects</a></li>
+          <li><a href="/awards/">awards</a></li>
+          <li><a href="/#contact">contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button">
+        <span class="if-light">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="visually-hidden">Switch to dark theme</span>
+        </span>
+        <span class="if-dark">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span class="visually-hidden">Switch to light theme</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1 class="page-title page-title-compact">projects</h1>
+    <p class="lede">Mostly Android apps in Java and Kotlin, plus web and desktop apps, command-line tools and a Discord bot.</p>
+
+    <!-- projects:start -->
+      <div class="filters">
+        <div class="filter">
+          <button type="button" class="pill" id="pill-platform" aria-expanded="false" aria-controls="menu-platform">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Platform</span><span class="pill-count" hidden></span>
+          </button>
+          <div class="menu" id="menu-platform" role="group" aria-labelledby="pill-platform" hidden>
+          <label class="menu-item"><input type="checkbox" data-group="platform" value="android-app"><span class="menu-label">Android app</span><span class="chip-count">18</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="platform" value="web-app"><span class="menu-label">Web app</span><span class="chip-count">3</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="platform" value="desktop-app"><span class="menu-label">Desktop app</span><span class="chip-count">3</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="platform" value="cli"><span class="menu-label">Command-line tool</span><span class="chip-count">1</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="platform" value="config"><span class="menu-label">Config</span><span class="chip-count">1</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="platform" value="discord-bot"><span class="menu-label">Discord bot</span><span class="chip-count">1</span></label>
+            <p class="menu-note" hidden></p>
+          </div>
+        </div>
+        <div class="filter">
+          <button type="button" class="pill" id="pill-language" aria-expanded="false" aria-controls="menu-language">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Language</span><span class="pill-count" hidden></span>
+          </button>
+          <div class="menu" id="menu-language" role="group" aria-labelledby="pill-language" hidden>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="java"><span class="menu-label">Java</span><span class="chip-count">14</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="kotlin"><span class="menu-label">Kotlin</span><span class="chip-count">4</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="python"><span class="menu-label">Python</span><span class="chip-count">3</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="c-sharp"><span class="menu-label">C#</span><span class="chip-count">2</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="php"><span class="menu-label">PHP</span><span class="chip-count">1</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="javascript"><span class="menu-label">JavaScript</span><span class="chip-count">1</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="shell"><span class="menu-label">Shell</span><span class="chip-count">1</span></label>
+          <label class="menu-item"><input type="checkbox" data-group="language" value="lua"><span class="menu-label">Lua</span><span class="chip-count">1</span></label>
+            <p class="menu-note" hidden></p>
+          </div>
+        </div>
+        <button type="button" class="filter-reset" hidden>Clear filters</button>
+      </div>
+      <p class="filter-status" role="status">27 projects</p>
+      <p class="filter-empty" hidden>No projects match those filters. <button type="button" class="filter-clear">Clear filters</button></p>
+      <div class="project-group">
+        <h2 class="group-heading">featured</h2>
+      <ul class="project-list" role="list">
+      <li class="project note" data-platform="web-app" data-language="php">
+        <img class="project-shot" src="/screenshots/barangay-rms.webp" alt="Resident records table with sample data" width="800" height="450">
+        <h3 class="project-name"><a href="https://github.com/mowtiie/Barangay-RMS" target="_blank" rel="noopener">Barangay-RMS<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p class="project-desc">Census records and online document requests for Barangay Balibago, Lian. Residents request documents and reserve the court online. BSIT capstone project.</p>
+        <p class="project-stack">PHP, MySQL, JavaScript</p>
+        <p class="project-meta">
+          <span class="meta-platform">Web app</span>
+          <span class="meta-language">PHP</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-23">Dec 2026</time></span>
+          <a class="project-demo" href="https://mowtiie.github.io/Barangay-RMS/" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of Barangay-RMS (opens in a new tab)</span></a>
+        </p>
+      </li>
+      <li class="project note" data-platform="android-app" data-language="java">
+        <img class="project-shot" src="/screenshots/centsation.webp" alt="Three phone screens: the savings list, a new transaction and a new saving" width="800" height="450">
+        <h3 class="project-name"><a href="https://github.com/mowtiie/Centsation" target="_blank" rel="noopener">Centsation<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p class="project-desc">Offline savings tracker for Android with goals, deadlines and backups. No account, no ads and no internet permission.</p>
+        <p class="project-stack">Java, SQLite, Material 3</p>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars is-starred">23 stars</span>
+          <span class="meta-downloads">1,100+ downloads</span>
+          <span>Updated <time datetime="2026-12-30">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project note" data-platform="android-app" data-language="kotlin">
+        <img class="project-shot" src="/screenshots/spinebound.webp" alt="Three phone screens: the library, a book page and the book details" width="800" height="450" loading="lazy">
+        <h3 class="project-name"><a href="https://github.com/mowtiie/Spinebound" target="_blank" rel="noopener">Spinebound<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p class="project-desc">Offline EPUB reader for Android with highlights, notes, read aloud and tablet layouts.</p>
+        <p class="project-stack">Kotlin, Jetpack Compose, Room</p>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Kotlin</span>
+          <span class="meta-stars">1 star</span>
+          <span>Updated <time datetime="2026-12-28">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project note" data-platform="desktop-app" data-language="c-sharp">
+        <img class="project-shot" src="/screenshots/saleling.webp" alt="Admin dashboard with sales, product and low stock totals" width="800" height="450" loading="lazy">
+        <h3 class="project-name"><a href="https://github.com/mowtiie/Saleling" target="_blank" rel="noopener">Saleling<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+        <p class="project-desc">Point-of-sale and inventory system for a clothing store, with admin and cashier roles.</p>
+        <p class="project-stack">C#, Windows Forms, SQL Server</p>
+        <p class="project-meta">
+          <span class="meta-platform">Desktop app</span>
+          <span class="meta-language">C#</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-10-27">Oct 2026</time></span>
+        </p>
+      </li>
+      </ul>
+      </div>
+      <div class="project-group">
+        <h2 class="group-heading">more projects</h2>
+      <ul class="project-rows" role="list">
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#journal"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Dearest" target="_blank" rel="noopener">Dearest<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">A free and open-source offline journaling application for Android.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars">2 stars</span>
+          <span>Updated <time datetime="2026-12-29">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="desktop-app" data-language="python">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#wave"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Resonate" target="_blank" rel="noopener">Resonate<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Native GTK4 audio converter for Linux with tag editing, cover art and bundled ffmpeg.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Desktop app</span>
+          <span class="meta-language">Python</span>
+          <span class="meta-stars">1 star</span>
+          <span>Updated <time datetime="2026-11-28">Nov 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#bank"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/EasyBank" target="_blank" rel="noopener">EasyBank<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Simulated mobile banking app for Android: check balances, deposit, withdraw, transfer funds, pay bills, and view history and alerts, all backed by local SQLite. Built with Java and Material 3.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars">1 star</span>
+          <span>Updated <time datetime="2026-10-26">Oct 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#key"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Keyheimer" target="_blank" rel="noopener">Keyheimer<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">A free and open-source secret passphrase reminder for Android.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-30">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="kotlin">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#cards"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Flashback" target="_blank" rel="noopener">Flashback<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Free, open-source, offline-first flashcard app for Android.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Kotlin</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-29">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#rss"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/FeedIt" target="_blank" rel="noopener">FeedIt<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">A free and open-source RSS Feed application for Android.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-28">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="kotlin">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#pen"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Writa" target="_blank" rel="noopener">Writa<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Offline-first Android notes app that syncs to your own Supabase project.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Kotlin</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-23">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#pin"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Faithful" target="_blank" rel="noopener">Faithful<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">An offline-first and open-source Android application for someone who experience short-term memory or high cognitive load.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-19">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#pin"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Faithfully-App" target="_blank" rel="noopener">Faithfully-App<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">The Android application for the Faithfully system.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-19">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="web-app" data-language="javascript">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#pin"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Faithfully-Web" target="_blank" rel="noopener">Faithfully-Web<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">The website for the Faithfully system.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Web app</span>
+          <span class="meta-language">JavaScript</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-19">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="cli" data-language="shell">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#terminal"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/git-tuck" target="_blank" rel="noopener">git-tuck<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Back up the files you keep out of Git to a private destination of your own</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Command-line tool</span>
+          <span class="meta-language">Shell</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-18">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="kotlin">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#chat"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Mesgard" target="_blank" rel="noopener">Mesgard<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Real-time messaging for schools and institutions. Android app on a self-hostable Supabase backend.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Kotlin</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-12-13">Dec 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="config" data-language="lua">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#terminal"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Neovim-Config" target="_blank" rel="noopener">Neovim-Config<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">This is my personal configuration for Neovim</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Config</span>
+          <span class="meta-language">Lua</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-11-20">Nov 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="discord-bot" data-language="python">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#robot"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Harriet" target="_blank" rel="noopener">Harriet<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">My personal Discord bot for learning discord.py and for personal use in my Discord server.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Discord bot</span>
+          <span class="meta-language">Python</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-11-16">Nov 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#heart"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Pares" target="_blank" rel="noopener">Pares<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Matchmaking and social app for Android with daily matches, chat, feed, Premium and an admin panel.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-11-15">Nov 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#shirt"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Appareal" target="_blank" rel="noopener">Appareal<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Apparel shopping and delivery tracking app for Android. Java, XML, SQLite.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-11-15">Nov 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="web-app" data-language="c-sharp">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#checkbox"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/CheckMate" target="_blank" rel="noopener">CheckMate<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">My finals project task for Web Systems and Technologies subject. A simple task manager for creating and tracking tasks, built with ASP.NET Core and Bootstrap.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Web app</span>
+          <span class="meta-language">C#</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-11-13">Nov 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#warning"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/IReport" target="_blank" rel="noopener">IReport<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Android app for reporting community issues like damaged roads, trash and broken streetlights, with resident, admin and field worker roles.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-11-02">Nov 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#calendar"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/DueIt" target="_blank" rel="noopener">DueIt<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">DueIt is a native Android app, written in Java, that helps students keep track of their courses and assignment deadlines. It has local accounts, a Material Design UI, and due-date notifications.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-10-28">Oct 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#bookshelf"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/ReadMe" target="_blank" rel="noopener">ReadMe<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Offline Android library app: browse, search, check out and return books. Java + SQLite, Material 3.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-10-26">Oct 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#truck"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/HubStock" target="_blank" rel="noopener">HubStock<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Simulated Android warehouse logistics app with stock requests, hub approval, delivery scheduling and branch receiving.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-10-26">Oct 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="android-app" data-language="java">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#ticket"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Ticketree" target="_blank" rel="noopener">Ticketree<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Simulated Android event ticketing app with seat selection, QR tickets and an organizer dashboard. Built for a hackathon.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Android app</span>
+          <span class="meta-language">Java</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-10-26">Oct 2026</time></span>
+        </p>
+      </li>
+      <li class="project project-row" data-platform="desktop-app" data-language="python">
+        <svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#image"/></svg>
+        <div>
+          <h3 class="project-name"><a href="https://github.com/mowtiie/Picsheaf" target="_blank" rel="noopener">Picsheaf<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+          <p class="project-desc">Combine images into a single PDF on Linux: a GTK4/libadwaita desktop app.</p>
+        </div>
+        <p class="project-meta">
+          <span class="meta-platform">Desktop app</span>
+          <span class="meta-language">Python</span>
+          <span class="meta-stars"></span>
+          <span>Updated <time datetime="2026-10-10">Oct 2026</time></span>
+        </p>
+      </li>
+      </ul>
+      </div>
+      <!-- projects:end -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 Vrixzandro Eliponga</p>
+      <p class="footer-links">
+        <a href="https://github.com/mowtiie/Portfolio" target="_blank" rel="noopener">View the source<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

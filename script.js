@@ -45,7 +45,8 @@ function addBackToTop() {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'back-to-top';
-  button.textContent = 'back to top';
+  // Narrow screens show only the arrow; the label stays for screen readers.
+  button.innerHTML = '<span aria-hidden="true">&uarr;</span><span class="back-to-top-label">Back to top</span>';
   document.body.append(probe, button);
 
   new IntersectionObserver(([entry]) => {

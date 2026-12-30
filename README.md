@@ -1,6 +1,6 @@
 # Personal portfolio
 
-A small personal site with four pages: home, commits, logs and milestones.
+A small personal site with three pages: home, projects and awards.
 
 🔗 **Live:** [mowtiie.cc](https://mowtiie.cc)
 
@@ -21,13 +21,13 @@ Then open `http://localhost:8000`.
 
 ## Project list
 
-The commits page and the featured projects on the home page are generated from my public GitHub repos by a Node script. The site itself stays static.
+The projects page and the featured projects on the home page are generated from my public GitHub repos by a Node script. The site itself stays static.
 
 ```bash
 node scripts/update-projects.mjs
 ```
 
-This needs Node 18 or newer. It fetches the repos, saves them to `scripts/projects.json`, and rewrites the project lists in `commits/index.html` and `index.html`. The home page picks are the `FEATURED` list at the top of the script.
+This needs Node 18 or newer. It fetches the repos, saves them to `scripts/projects.json`, and rewrites the project lists in `projects/index.html` and `index.html`. The featured projects, their text and their screenshots (in `screenshots/`) are the `FEATURED` list at the top of the script.
 
 Each project's icon is picked by name in `PROJECT_ICONS` in the script, from the symbols in `icons/symbols.svg`. A repo that isn't listed gets its platform's icon. The skills list on the home page is plain HTML in `index.html`.
 

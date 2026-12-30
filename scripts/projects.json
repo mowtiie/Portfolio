@@ -3,6 +3,7 @@
     "name": "Keyheimer",
     "description": "A free and open-source secret passphrase reminder for Android.",
     "html_url": "https://github.com/mowtiie/Keyheimer",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -20,6 +21,7 @@
     "name": "Centsation",
     "description": "A free and open-source offline savings-tracker application for Android.",
     "html_url": "https://github.com/mowtiie/Centsation",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -31,12 +33,14 @@
       "xml"
     ],
     "stargazers_count": 23,
-    "pushed_at": "2026-12-30T08:43:18Z"
+    "pushed_at": "2026-12-30T08:43:18Z",
+    "downloads": 1169
   },
   {
     "name": "Dearest",
     "description": "A free and open-source offline journaling application for Android.",
     "html_url": "https://github.com/mowtiie/Dearest",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -54,6 +58,7 @@
     "name": "Flashback",
     "description": "Free, open-source, offline-first flashcard app for Android.",
     "html_url": "https://github.com/mowtiie/Flashback",
+    "homepage": "",
     "language": "Kotlin",
     "topics": [
       "android",
@@ -72,6 +77,7 @@
     "name": "FeedIt",
     "description": "A free and open-source RSS Feed application for Android.",
     "html_url": "https://github.com/mowtiie/FeedIt",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -90,6 +96,7 @@
     "name": "Spinebound",
     "description": "A free, offline EPUB reader for Android, built with Material 3 Expressive.",
     "html_url": "https://github.com/mowtiie/Spinebound",
+    "homepage": "",
     "language": "Kotlin",
     "topics": [
       "android",
@@ -101,12 +108,14 @@
       "readium"
     ],
     "stargazers_count": 1,
-    "pushed_at": "2026-12-28T13:23:14Z"
+    "pushed_at": "2026-12-28T13:23:14Z",
+    "downloads": 23
   },
   {
     "name": "Barangay-RMS",
     "description": "Census records and e-services portal for Barangay Balibago, Lian, Batangas. PHP, MySQL and vanilla JavaScript. BSIT capstone.",
     "html_url": "https://github.com/mowtiie/Barangay-RMS",
+    "homepage": "https://mowtiie.github.io/Barangay-RMS/",
     "language": "PHP",
     "topics": [
       "barangay",
@@ -121,12 +130,14 @@
       "records-management"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-12-23T12:07:26Z"
+    "pushed_at": "2026-12-23T12:07:26Z",
+    "downloads": 0
   },
   {
     "name": "Writa",
     "description": "Offline-first Android notes app that syncs to your own Supabase project.",
     "html_url": "https://github.com/mowtiie/Writa",
+    "homepage": "",
     "language": "Kotlin",
     "topics": [
       "android",
@@ -146,6 +157,7 @@
     "name": "Faithful",
     "description": "An offline-first and open-source Android application for someone who experience short-term memory or high cognitive load.",
     "html_url": "https://github.com/mowtiie/Faithful",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -163,6 +175,7 @@
     "name": "Faithfully-App",
     "description": "The Android application for the Faithfully system.",
     "html_url": "https://github.com/mowtiie/Faithfully-App",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -182,6 +195,7 @@
     "name": "Faithfully-Web",
     "description": "The website for the Faithfully system.",
     "html_url": "https://github.com/mowtiie/Faithfully-Web",
+    "homepage": "https://alliyannah.love/",
     "language": "JavaScript",
     "topics": [
       "css",
@@ -200,6 +214,7 @@
     "name": "git-tuck",
     "description": "Back up the files you keep out of Git to a private destination of your own",
     "html_url": "https://github.com/mowtiie/git-tuck",
+    "homepage": "",
     "language": "Shell",
     "topics": [
       "backup",
@@ -218,6 +233,7 @@
     "name": "Mesgard",
     "description": "Real-time messaging for schools and institutions. Android app on a self-hostable Supabase backend.",
     "html_url": "https://github.com/mowtiie/Mesgard",
+    "homepage": "",
     "language": "Kotlin",
     "topics": [
       "android",
@@ -235,6 +251,7 @@
     "name": "Resonate",
     "description": "Native GTK4 audio converter for Linux with tag editing, cover art and bundled ffmpeg.",
     "html_url": "https://github.com/mowtiie/Resonate",
+    "homepage": "",
     "language": "Python",
     "topics": [
       "appimage",
@@ -252,6 +269,7 @@
     "name": "Neovim-Config",
     "description": "This is my personal configuration for Neovim",
     "html_url": "https://github.com/mowtiie/Neovim-Config",
+    "homepage": "",
     "language": "Lua",
     "topics": [
       "dotfiles",
@@ -267,6 +285,7 @@
     "name": "Harriet",
     "description": "My personal Discord bot for learning discord.py and for personal use in my Discord server.",
     "html_url": "https://github.com/mowtiie/Harriet",
+    "homepage": "",
     "language": "Python",
     "topics": [
       "discord-bot",
@@ -281,6 +300,7 @@
     "name": "Pares",
     "description": "Matchmaking and social app for Android with daily matches, chat, feed, Premium and an admin panel.",
     "html_url": "https://github.com/mowtiie/Pares",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -299,6 +319,7 @@
     "name": "Appareal",
     "description": "Apparel shopping and delivery tracking app for Android. Java, XML, SQLite.",
     "html_url": "https://github.com/mowtiie/Appareal",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -315,6 +336,7 @@
     "name": "CheckMate",
     "description": "My finals project task for Web Systems and Technologies subject. A simple task manager for creating and tracking tasks, built with ASP.NET Core and Bootstrap.",
     "html_url": "https://github.com/mowtiie/CheckMate",
+    "homepage": "",
     "language": "HTML",
     "topics": [
       "aspnet-core",
@@ -336,6 +358,7 @@
     "name": "IReport",
     "description": "Android app for reporting community issues like damaged roads, trash and broken streetlights, with resident, admin and field worker roles.",
     "html_url": "https://github.com/mowtiie/IReport",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -353,6 +376,7 @@
     "name": "DueIt",
     "description": "DueIt is a native Android app, written in Java, that helps students keep track of their courses and assignment deadlines. It has local accounts, a Material Design UI, and due-date notifications.",
     "html_url": "https://github.com/mowtiie/DueIt",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -371,6 +395,7 @@
     "name": "Saleling",
     "description": "A Sales and Inventory Management System Windows Forms Application",
     "html_url": "https://github.com/mowtiie/Saleling",
+    "homepage": "",
     "language": "C#",
     "topics": [
       "c-sharp",
@@ -383,12 +408,14 @@
       "windows"
     ],
     "stargazers_count": 0,
-    "pushed_at": "2026-10-27T20:33:38Z"
+    "pushed_at": "2026-10-27T20:33:38Z",
+    "downloads": 7
   },
   {
     "name": "EasyBank",
     "description": "Simulated mobile banking app for Android: check balances, deposit, withdraw, transfer funds, pay bills, and view history and alerts, all backed by local SQLite. Built with Java and Material 3.",
     "html_url": "https://github.com/mowtiie/EasyBank",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -405,6 +432,7 @@
     "name": "ReadMe",
     "description": "Offline Android library app: browse, search, check out and return books. Java + SQLite, Material 3.",
     "html_url": "https://github.com/mowtiie/ReadMe",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -422,6 +450,7 @@
     "name": "HubStock",
     "description": "Simulated Android warehouse logistics app with stock requests, hub approval, delivery scheduling and branch receiving.",
     "html_url": "https://github.com/mowtiie/HubStock",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -441,6 +470,7 @@
     "name": "Ticketree",
     "description": "Simulated Android event ticketing app with seat selection, QR tickets and an organizer dashboard. Built for a hackathon.",
     "html_url": "https://github.com/mowtiie/Ticketree",
+    "homepage": "",
     "language": "Java",
     "topics": [
       "android",
@@ -458,6 +488,7 @@
     "name": "Picsheaf",
     "description": "Combine images into a single PDF on Linux: a GTK4/libadwaita desktop app.",
     "html_url": "https://github.com/mowtiie/Picsheaf",
+    "homepage": "",
     "language": "Python",
     "topics": [
       "appimage",

@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/commits/:path*", "destination": "/projects/", "permanent": true },
+    { "source": "/milestones/:path*", "destination": "/awards/", "permanent": true },
+    { "source": "/logs/:path*", "destination": "/#education", "permanent": true }
+  ]
+}

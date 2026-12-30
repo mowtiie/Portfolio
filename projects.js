@@ -6,13 +6,14 @@ const filters = document.querySelector('.filters');
 if (filters) {
   const GROUPS = ['platform', 'language'];
 
-  const list = document.querySelector('.project-list');
+  const main = document.getElementById('main');
+  const groups = [...document.querySelectorAll('.project-group')];
   const statusLine = document.querySelector('.filter-status');
   const emptyState = document.querySelector('.filter-empty');
   const resetButton = filters.querySelector('.filter-reset');
   const filterEls = [...filters.querySelectorAll('.filter')];
   const boxes = [...filters.querySelectorAll('input[type="checkbox"]')];
-  const rows = [...list.querySelectorAll('.project')];
+  const rows = [...document.querySelectorAll('.project')];
 
   const readSelection = () => Object.fromEntries(GROUPS.map((group) =>
     [group, new Set(boxes.filter((box) => box.dataset.group === group && box.checked).map((box) => box.value))]));
@@ -57,11 +58,13 @@ if (filters) {
   function update() {
     const selection = readSelection();
     for (const row of rows) row.hidden = !passes(row, selection);
+    // A group with nothing left to show would leave its heading alone on the page.
+    for (const group of groups) group.hidden = !group.querySelector('.project:not([hidden])');
     updateOptions(selection);
     updatePills(selection);
 
-    // With a single platform chosen, every note would show the same platform.
-    list.toggleAttribute('data-platform-filtered', selection.platform.size === 1);
+    // With a single platform chosen, every project would show the same platform.
+    main.toggleAttribute('data-platform-filtered', selection.platform.size === 1);
 
     const shown = rows.filter((row) => !row.hidden).length;
     const narrowed = GROUPS.some((group) => selection[group].size > 0);
