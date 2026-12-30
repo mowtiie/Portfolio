@@ -25,7 +25,7 @@
   --size-section: 1.25rem;
   /* The maximum stays within 2.5x the minimum, so zooming still enlarges the text. */
   --size-title: clamp(2rem, 1rem + 3vw, 3rem);
-  --size-hero: clamp(2.5rem, 1rem + 6vw, 5.5rem);
+  --size-hero: clamp(2.2rem, 1rem + 6vw, 5.5rem);
 
   /* Fallback for browsers without light-dark(): follow the system preference */
   --page: var(--page-light);
@@ -198,8 +198,6 @@ main {
   background: currentColor;
 }
 
-.hero-title { font-size: var(--size-hero); }
-
 .lede {
   max-width: 60ch;
   color: var(--text-soft);
@@ -231,14 +229,32 @@ main > section > :not(.section-title) { grid-column: 2; }
 }
 
 /* ---------- Intro ---------- */
-.intro {
+/* The gap and the avatar are sized in em, so they scale with the name. */
+.intro-name {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.3em;
+  margin-bottom: 0.75rem;
+  font-size: var(--size-hero);
 }
 
-.intro-text { min-width: 0; }
+/* One word per line. break-word rather than anywhere, which would shrink min-content to one letter. */
+.hero-title {
+  inline-size: min-content;
+  max-inline-size: 100%;
+  margin-bottom: 0;
+  font-size: inherit;
+  overflow-wrap: break-word;
+}
+
+/* As tall as the two lines of the name. The file has wide white sides, which the crop trims. */
+.avatar {
+  block-size: 2.2em;
+  inline-size: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
 
 .intro-about {
   max-width: 48ch;
@@ -251,6 +267,7 @@ main > section > :not(.section-title) { grid-column: 2; }
 .intro-goal {
   margin-top: 0.75rem;
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .intro-links {
@@ -259,17 +276,6 @@ main > section > :not(.section-title) { grid-column: 2; }
   align-items: center;
   gap: 0.5rem 1.5rem;
   margin-top: 1.5rem;
-}
-
-.avatar {
-  flex-shrink: 0;
-  width: clamp(6.5rem, 14vw, 10rem);
-}
-
-.avatar img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ---------- Projects ---------- */
@@ -412,7 +418,8 @@ main > section > :not(.section-title) { grid-column: 2; }
 
 .project-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+  /* The 50% keeps it at two columns, so four projects never leave one alone on a row. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(20rem, 50% - 1rem)), 1fr));
   gap: 3rem 2rem;
   list-style: none;
 }
@@ -464,6 +471,8 @@ main > section > :not(.section-title) { grid-column: 2; }
 .project-meta {
   display: flex;
   flex-wrap: wrap;
+  /* Links are taller on touch screens, and this keeps their text level with the rest. */
+  align-items: baseline;
   gap: 0.125rem 0.75rem;
   /* Pushes the details to the bottom edge, so projects in a row line up. */
   margin-top: auto;
@@ -729,7 +738,8 @@ main > section > :not(.section-title) { grid-column: 2; }
 }
 
 /* ---------- Small screens ---------- */
-@media (max-width: 50em) {
+/* Above this width, two projects still fit beside the section title. */
+@media (max-width: 62em) {
   /* Titles move above their content when there is no room for a margin. */
   main > section { grid-template-columns: minmax(0, 1fr); }
   main > section > :not(.section-title) { grid-column: 1; }
@@ -750,9 +760,6 @@ main > section > :not(.section-title) { grid-column: 2; }
     .site-nav { grid-row: 2; grid-column: 1 / -1; }
     .theme-toggle { grid-row: 1; grid-column: 2; }
   }
-
-  /* The name comes first; the avatar follows the text. */
-  .intro { flex-direction: column; align-items: flex-start; }
 
   /* A 3rem gap under the intro pushes the controls too far from it on a short screen. */
   .lede { margin-bottom: 2rem; }
