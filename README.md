@@ -49,6 +49,14 @@ node scripts/update-profile.mjs
 
 A section with no entries isn't shown. Entries are listed in the order they appear in the file, so add new ones at the top. `--check` fails when a page no longer matches the data.
 
+## Resume and CV
+
+```bash
+node scripts/build-documents.mjs
+```
+
+This builds `documents/resume.pdf` and `documents/cv.pdf` with the installed Chrome (set `CHROME_PATH` if it isn't in the default Windows location). Facts come from `data/`, contact links from the home page, and wording only the documents use from `documents/content.json`. That folder is not committed.
+
 ## License
 
 [MIT](./LICENSE)
