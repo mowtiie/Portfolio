@@ -6,7 +6,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Pages fade into each other while the header stays put. Skipped for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
@@ -22,10 +21,9 @@
 }
 
 :root {
-  /* Raw values per scheme */
   --bg-light: #EFEFEF;             --bg-dark: #0F0F0F;
   --surface-light: #E4E4E4;        --surface-dark: #1A1A1A;
-  --note-light: #FBFBFB;           --note-dark: #1F1F1F;
+  --card-light: #FBFBFB;           --card-dark: #1F1F1F;
   --text-light: #1B1B1B;           --text-dark: #EDEDED;
   --text-soft-light: #5E5E5E;      --text-soft-dark: #A0A0A0;
   --rule-light: rgba(0, 0, 0, 0.4); --rule-dark: rgba(255, 255, 255, 0.35);
@@ -34,7 +32,7 @@
   /* Fallback for browsers without light-dark(): follow the system preference */
   --bg: var(--bg-light);
   --surface: var(--surface-light);
-  --note: var(--note-light);
+  --card: var(--card-light);
   --text: var(--text-light);
   --text-soft: var(--text-soft-light);
   --rule: var(--rule-light);
@@ -43,7 +41,7 @@
   @media (prefers-color-scheme: dark) {
     --bg: var(--bg-dark);
     --surface: var(--surface-dark);
-    --note: var(--note-dark);
+    --card: var(--card-dark);
     --text: var(--text-dark);
     --text-soft: var(--text-soft-dark);
     --rule: var(--rule-dark);
@@ -53,7 +51,7 @@
   @supports (color: light-dark(white, black)) {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
     --surface: light-dark(var(--surface-light), var(--surface-dark));
-    --note: light-dark(var(--note-light), var(--note-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
     --text: light-dark(var(--text-light), var(--text-dark));
     --text-soft: light-dark(var(--text-soft-light), var(--text-soft-dark));
     --rule: light-dark(var(--rule-light), var(--rule-dark));
@@ -82,8 +80,7 @@
 
 body {
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  /* Width of the left margin that holds section titles. */
-  --label-col: 13rem;
+  --section-title-col: 13rem;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -149,8 +146,7 @@ a:focus-visible, button:focus-visible {
   list-style: none;
 }
 
-/* The wavy underline fades in on hover and stays on the current page.
-   The current page is marked by a line, so it never relies on color alone. */
+/* The current page is marked by a line, so it never relies on color alone. */
 .site-nav a {
   display: inline-flex;
   align-items: center;
@@ -182,8 +178,7 @@ a:focus-visible, button:focus-visible {
   cursor: pointer;
 }
 
-/* Show only the icon (and label) for the action available in the current scheme.
-   Branching must also honor the meta override, so the media query is combined with it. */
+/* The meta override must beat the media query, so each case needs its own rule. */
 .theme-toggle .if-light { display: inline-flex; }
 .theme-toggle .if-dark { display: none; }
 
@@ -205,7 +200,7 @@ main {
   padding-bottom: 3rem;
 }
 
-/* Titles scale with the screen; the minimum and maximum stay within 2.5x. */
+/* The maximum stays within 2.5x the minimum, so zooming still enlarges the text. */
 .page-title {
   font-size: clamp(2.5rem, 1rem + 6vw, 5rem);
   font-weight: 600;
@@ -242,12 +237,10 @@ main {
   text-wrap: pretty;
 }
 
-/* Sections: the title sits in a left margin, the content beside it.
-   Sections are separated by a stitched line. */
 main > section {
   position: relative;
   display: grid;
-  grid-template-columns: var(--label-col) minmax(0, 1fr);
+  grid-template-columns: var(--section-title-col) minmax(0, 1fr);
   column-gap: 2rem;
   margin-top: 4rem;
   padding-top: 2rem;
@@ -278,7 +271,6 @@ main > section > :not(.section-title) {
   margin-bottom: 1rem;
 }
 
-/* Dotted line that fills the space between a row label and its detail. */
 .leader {
   flex: 1 1 1rem;
   min-width: 1rem;
@@ -311,8 +303,7 @@ main > section > :not(.section-title) {
   margin-top: 1.5rem;
 }
 
-/* A little taped-on photo. */
-.photo {
+.avatar {
   flex-shrink: 0;
   width: clamp(6.5rem, 14vw, 10rem);
   padding: 0.4rem;
@@ -321,7 +312,7 @@ main > section > :not(.section-title) {
   rotate: 2deg;
 }
 
-.photo img {
+.avatar img {
   display: block;
   width: 100%;
   height: auto;
@@ -334,7 +325,7 @@ main > section > :not(.section-title) {
 .filter-status { display: none; }
 
 .js .filters {
-  /* Sits above the tilted notes, so an open menu is never covered. */
+  /* Above the tilted cards, so an open menu is never covered. */
   position: relative;
   z-index: 2;
   display: flex;
@@ -348,7 +339,6 @@ main > section > :not(.section-title) {
 
 .filter { position: relative; }
 
-/* Dropdown pills: Platform and Language. */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -363,7 +353,6 @@ main > section > :not(.section-title) {
   cursor: pointer;
 }
 
-/* The little arrow. */
 .pill::after {
   content: "";
   width: 0.4rem;
@@ -383,7 +372,6 @@ main > section > :not(.section-title) {
 
 .pill:hover { background: var(--surface); }
 
-/* Something is chosen in this menu. */
 .pill[data-active],
 .pill[data-active]:hover {
   background: var(--text);
@@ -415,7 +403,7 @@ main > section > :not(.section-title) {
   padding: 0.375rem;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: var(--note);
+  background: var(--card);
   box-shadow: 2px 3px 0 var(--rule);
 }
 
@@ -443,7 +431,7 @@ main > section > :not(.section-title) {
 
 .menu-label { flex: 1; }
 
-.chip-count {
+.menu-count {
   color: var(--text-soft);
   font-size: 0.8125rem;
 }
@@ -479,7 +467,6 @@ main > section > :not(.section-title) {
   text-underline-offset: 0.3em;
   cursor: pointer;
 }
-/* Says why options are greyed out, or why they are waiting. */
 .menu-note {
   margin-top: 0.25rem;
   padding: 0.5rem 0.625rem;
@@ -489,7 +476,6 @@ main > section > :not(.section-title) {
   text-wrap: pretty;
 }
 
-/* Sticky notes: one for each project and each competition season. */
 .project-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
@@ -499,19 +485,18 @@ main > section > :not(.section-title) {
   list-style: none;
 }
 
-.note {
+.taped-card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
   padding: 1.25rem 1.125rem 1rem;
   border: 1px solid var(--rule);
-  background: var(--note);
+  background: var(--card);
   box-shadow: 2px 3px 0 var(--rule);
 }
 
-/* A strip of tape holding the note up. */
-.note::before {
+.taped-card::before {
   content: "";
   position: absolute;
   top: -0.6rem;
@@ -523,11 +508,11 @@ main > section > :not(.section-title) {
   background: var(--rule);
 }
 
-/* Each note sits at its own slight angle, like they were stuck on by hand. */
-.note:nth-child(4n + 1) { rotate: -0.8deg; }
-.note:nth-child(4n + 2) { rotate: 0.6deg; }
-.note:nth-child(4n + 3) { rotate: -0.3deg; }
-.note:nth-child(4n + 4) { rotate: 0.9deg; }
+/* Slight angles, so the cards look stuck on by hand. */
+.taped-card:nth-child(4n + 1) { rotate: -0.8deg; }
+.taped-card:nth-child(4n + 2) { rotate: 0.6deg; }
+.taped-card:nth-child(4n + 3) { rotate: -0.3deg; }
+.taped-card:nth-child(4n + 4) { rotate: 0.9deg; }
 
 .project-name {
   font-size: inherit;
@@ -578,7 +563,6 @@ main > section > :not(.section-title) {
 /* With a single platform chosen, every project would show the same platform. */
 [data-platform-filtered] .meta-platform { display: none; }
 
-/* A screenshot taped up with each featured project. */
 .project-shot {
   inline-size: 100%;
   block-size: auto;
@@ -598,7 +582,7 @@ main > section > :not(.section-title) {
   color: var(--text);
 }
 
-.group-heading {
+.project-group-title {
   margin-bottom: 1rem;
   font-size: 1.25rem;
   font-weight: 600;
@@ -630,28 +614,27 @@ main > section > :not(.section-title) {
   padding: 0;
 }
 
-/* A short line of context under a section title, and a quiet label for each group of notes. */
 .section-intro {
   max-width: 60ch;
   color: var(--text-soft);
   text-wrap: pretty;
 }
 
-.group-title {
+.skill-group-title {
   margin-block: 2rem 0.25rem;
   color: var(--text-soft);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.season-app {
+.award-year-app {
   margin-block: -0.25rem 1rem;
   color: var(--text-soft);
   font-size: 0.875rem;
 }
 
-/* One note per season. Its rounds run in order, so the length of the line shows how far the team got. */
-.season-list {
+/* Rounds run in order, so the length of the line shows how far the team got. */
+.award-year-list {
   display: grid;
   gap: 2rem;
   max-width: 52rem;
@@ -659,10 +642,10 @@ main > section > :not(.section-title) {
   list-style: none;
 }
 
-/* A wide note tilts far less than a small one. */
-.season-list .season { rotate: -0.2deg; }
+/* A wide card tilts less, or its corners would swing too far. */
+.award-year-list .award-year { rotate: -0.2deg; }
 
-.season-title {
+.award-year-title {
   margin-bottom: 0.875rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px dashed var(--rule);
@@ -681,7 +664,6 @@ main > section > :not(.section-title) {
   padding-inline-start: 1.75rem;
 }
 
-/* A dot for each round, filled when it was won. */
 .round::before {
   content: "";
   position: absolute;
@@ -695,7 +677,6 @@ main > section > :not(.section-title) {
 
 .round.is-won::before { background: var(--text); }
 
-/* The thread to the next round. */
 .round:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -710,7 +691,6 @@ main > section > :not(.section-title) {
   font-size: 0.75rem;
 }
 
-/* Every placement is a stamp: outlined, or filled for first place. */
 .round-result {
   display: inline-block;
   margin-block: 0.125rem 0.375rem;
@@ -729,7 +709,6 @@ main > section > :not(.section-title) {
   color: var(--bg);
 }
 
-/* With room to spare, the three levels sit side by side. */
 @media (min-width: 60em) {
   .rounds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
@@ -749,7 +728,7 @@ main > section > :not(.section-title) {
 }
 
 /* A group that opens a section lines up with the section title. */
-.section-title + .group-title { margin-top: 0; }
+.section-title + .skill-group-title { margin-top: 0; }
 
 .project-icon {
   inline-size: 1.75rem;
@@ -775,7 +754,6 @@ main > section > :not(.section-title) {
 .project[hidden] { display: none; }
 
 /* ---------- Rows ---------- */
-/* A label, a dotted line, then its detail or link. */
 .rows {
   max-width: 40rem;
   list-style: none;
@@ -790,13 +768,12 @@ main > section > :not(.section-title) {
   padding-block: 0.25rem;
 }
 
-.row-note {
+.row-detail {
   color: var(--text-soft);
   font-size: 0.8125rem;
 }
 
-/* A long detail wraps inside its own column, against the right edge. */
-.rows .row-note:last-child { text-align: end; }
+.rows .row-detail:last-child { text-align: end; }
 
 .rows a {
   display: inline-flex;
@@ -804,7 +781,6 @@ main > section > :not(.section-title) {
   min-height: 2rem;
 }
 
-/* A span of years never splits across lines. */
 .date-range { white-space: nowrap; }
 
 .section-intro + .section-intro { margin-top: 0.75rem; }
@@ -895,7 +871,7 @@ main > section > :not(.section-title) {
 
 /* ---------- Back to top ---------- */
 /* Invisible and one screen tall; the script shows the button once it has scrolled out of view. */
-.scroll-probe {
+.scroll-marker {
   position: absolute;
   inset: 0 auto auto 0;
   inline-size: 1px;
@@ -908,14 +884,14 @@ main > section > :not(.section-title) {
   position: fixed;
   inset-block-end: 1rem;
   inset-inline-end: var(--gutter);
-  /* Under the filter menus, above the notes. */
+  /* Under the filter menus, above the cards. */
   z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-block-size: 2.75rem;
   padding-inline: 1.125rem;
-  /* Inverted, like the main button, so it stands out from the notes and text behind it. */
+  /* Inverted, like the main button, so it stands out from the cards and text behind it. */
   border: 1px solid var(--text);
   border-radius: 999px;
   background: var(--text);
@@ -948,7 +924,6 @@ main > section > :not(.section-title) {
    Everything here is decorative and opt-in: with reduced motion the page is simply static.
    Only transform and opacity are animated, so it stays off the main thread. */
 @media (prefers-reduced-motion: no-preference) {
-  /* One load-in moment: the home hero eases in, one piece after another. */
   @keyframes rise {
     from { opacity: 0; transform: translateY(0.75rem); }
   }
@@ -956,13 +931,13 @@ main > section > :not(.section-title) {
   .intro-text .hero-title,
   .intro-text .intro-about,
   .intro-text .intro-links,
-  .intro .photo {
+  .intro .avatar {
     animation: rise 0.5s ease-out backwards;
   }
 
   .intro-text .intro-about { animation-delay: 0.08s; }
   .intro-text .intro-links { animation-delay: 0.16s; }
-  .intro .photo { animation-delay: 0.24s; }
+  .intro .avatar { animation-delay: 0.24s; }
 
   /* The cursor blinks for four seconds, then rests. Blinking that never stops would need a pause control. */
   @keyframes blink {
@@ -973,7 +948,6 @@ main > section > :not(.section-title) {
     animation: blink 1s steps(1, end) 4;
   }
 
-  /* The button rises into place as it fades in. */
   .back-to-top {
     translate: 0 0.5rem;
     transition: opacity 0.2s ease, visibility 0.2s, background-color 0.2s, translate 0.2s ease;
@@ -981,15 +955,12 @@ main > section > :not(.section-title) {
 
   .back-to-top.is-visible { translate: 0 0; }
 
-  /* A note lifts and straightens a little when you point at it. */
-  .note { transition: translate 0.2s ease, rotate 0.2s ease; }
-  .note:hover { translate: 0 -3px; rotate: 0deg; }
+  .taped-card { transition: translate 0.2s ease, rotate 0.2s ease; }
+  .taped-card:hover { translate: 0 -3px; rotate: 0deg; }
 
-  /* The taped-on photo gets nudged on hover. */
-  .photo { transition: rotate 0.3s ease; }
-  .photo:hover { rotate: -1deg; }
+  .avatar { transition: rotate 0.3s ease; }
+  .avatar:hover { rotate: -1deg; }
 
-  /* Stitched lines draw in as you scroll. */
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     @keyframes line-draw {
       from { transform: scaleX(0); }
@@ -1049,10 +1020,10 @@ main > section > :not(.section-title) {
   /* A 3rem gap under the intro pushes the controls too far from it on a short screen. */
   .lede { margin-bottom: 2rem; }
 
-  /* On a phone the menus span the whole filter row, so they never run off the screen. */
   .project-row { grid-template-columns: 1.75rem minmax(0, 1fr); }
   .project-row .project-meta { grid-column: 2; justify-content: start; }
 
+  /* Menus span the whole filter row, so they never run off the screen. */
   .filter { position: static; }
   .menu { inset-inline: 0; inline-size: auto; min-inline-size: 0; }
 }

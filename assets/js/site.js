@@ -1,66 +1,63 @@
-const meta = document.querySelector('meta[name="color-scheme"]');
-const toggle = document.getElementById('theme-toggle');
-const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+const themeToggle = document.getElementById('theme-toggle');
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-const SYSTEM = 'light dark';
+const SYSTEM_SCHEME = 'light dark';
 
-function renderedScheme() {
-  if (meta.content === 'dark' || meta.content === 'light') return meta.content;
-  return systemDark.matches ? 'dark' : 'light';
+function getRenderedScheme() {
+  if (schemeMeta.content === 'dark' || schemeMeta.content === 'light') return schemeMeta.content;
+  return darkQuery.matches ? 'dark' : 'light';
 }
 
-function applyStored(value) {
-  meta.content = value ?? SYSTEM;
+function applyScheme(override) {
+  schemeMeta.content = override ?? SYSTEM_SCHEME;
 }
 
-if (toggle && meta) {
-  toggle.addEventListener('click', () => {
-    // Target is the opposite of what the user sees right now.
-    const target = renderedScheme() === 'dark' ? 'light' : 'dark';
-    const system = systemDark.matches ? 'dark' : 'light';
+if (themeToggle && schemeMeta) {
+  themeToggle.addEventListener('click', () => {
+    const targetScheme = getRenderedScheme() === 'dark' ? 'light' : 'dark';
+    const systemScheme = darkQuery.matches ? 'dark' : 'light';
 
     // Matching the system means undoing an override; don't pin it.
-    const stored = target === system ? null : target;
-    applyStored(stored);
+    const override = targetScheme === systemScheme ? null : targetScheme;
+    applyScheme(override);
 
     try {
-      if (stored) localStorage.setItem('color-scheme', stored);
+      if (override) localStorage.setItem('color-scheme', override);
       else localStorage.removeItem('color-scheme');
     } catch {}
   });
 
-  // Keep other open tabs in sync.
-  window.addEventListener('storage', (e) => {
-    if (e.key === 'color-scheme' || e.key === null) applyStored(e.newValue);
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'color-scheme' || event.key === null) applyScheme(event.newValue);
   });
 }
 
-// Back to top: a button that appears once the reader is more than a screen down.
-// A probe one screen tall at the top of the page tells us when it has scrolled out of view,
+// A marker one screen tall at the top of the page tells us when it has scrolled out of view,
 // so there is no scroll listener. Both elements are created here, so the page needs no markup for them.
 function addBackToTop() {
-  const probe = document.createElement('div');
-  probe.className = 'scroll-probe';
+  const scrollMarker = document.createElement('div');
+  scrollMarker.className = 'scroll-marker';
 
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'back-to-top';
   // Narrow screens show only the arrow; the label stays for screen readers.
   button.innerHTML = '<span aria-hidden="true">&uarr;</span><span class="back-to-top-label">Back to top</span>';
-  document.body.append(probe, button);
+  document.body.append(scrollMarker, button);
 
   new IntersectionObserver(([entry]) => {
-    const show = !entry.isIntersecting;
-    button.classList.toggle('is-visible', show);
+    const isVisible = !entry.isIntersecting;
+    button.classList.toggle('is-visible', isVisible);
     // Keyboard users can scroll away (Home) while the button has focus; a hidden button would drop it.
-    if (!show && button === document.activeElement) {
+    if (!isVisible && button === document.activeElement) {
       document.querySelector('.site-nav a')?.focus({ preventScroll: true });
     }
-  }).observe(probe);
+  }).observe(scrollMarker);
 
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   button.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
   });
 }
 

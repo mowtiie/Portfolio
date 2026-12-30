@@ -1,4 +1,4 @@
-// Refreshes the project ledger from your public GitHub repos.
+// Refreshes the project list from the public GitHub repos.
 // Usage: node scripts/update-projects.mjs [--cached]
 // The site itself needs no build step: this only rewrites static HTML.
 // The fetched repos are saved to data/projects.json. --cached renders from that file instead of calling the API.
@@ -73,12 +73,12 @@ const OTHER = { slug: 'other', symbol: 'code', label: 'Other' };
 const STARRED_AT = 10;
 
 // Small outline icons for the filter pills. They are decorative, so the label does the talking.
-const icon = (paths) =>
+const renderPillIcon = (paths) =>
   `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
-const ICONS = {
-  platform: icon('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
-  language: icon('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'),
+const PILL_ICONS = {
+  platform: renderPillIcon('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  language: renderPillIcon('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'),
 };
 
 const escapeHtml = (text) =>
@@ -87,10 +87,10 @@ const escapeHtml = (text) =>
 const slugify = (text) =>
   text.toLowerCase().replace(/#/g, '-sharp').replace(/\+/g, '-plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const typeOf = (repo) =>
+const getType = (repo) =>
   TYPES.find((type) => type.topics.some((topic) => repo.topics?.includes(topic))) ?? OTHER;
 
-const monthYear = (iso) =>
+const formatMonthYear = (iso) =>
   new Date(iso).toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // Follows the Link header, because the API returns at most 100 items per page.
@@ -142,7 +142,7 @@ async function loadRepos() {
 
 function toProject(repo) {
   const language = LANGUAGES[repo.name] ?? repo.language ?? '';
-  return { repo, type: typeOf(repo), language, languageSlug: language ? slugify(language) : '' };
+  return { repo, type: getType(repo), language, languageSlug: language ? slugify(language) : '' };
 }
 
 // Decorative, because the project name next to it says what this is.
@@ -150,40 +150,40 @@ function renderIcon({ name }, { symbol }) {
   return `<svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/assets/icons/symbols.svg#${PROJECT_ICONS[name] ?? symbol}"/></svg>`;
 }
 
-const newTab = '<span class="visually-hidden"> (opens in a new tab)</span>';
+const NEW_TAB_NOTE = '<span class="visually-hidden"> (opens in a new tab)</span>';
 
 function renderName({ name, html_url }, heading) {
-  return `<${heading} class="project-name"><a href="${html_url}" target="_blank" rel="noopener">${escapeHtml(name)}${newTab}</a></${heading}>`;
+  return `<${heading} class="project-name"><a href="${html_url}" target="_blank" rel="noopener">${escapeHtml(name)}${NEW_TAB_NOTE}</a></${heading}>`;
 }
 
 function renderMeta({ repo, type, language, featured }) {
   const stars = repo.stargazers_count;
-  const starred = stars >= STARRED_AT ? ' is-starred' : '';
+  const starredClass = stars >= STARRED_AT ? ' is-starred' : '';
   const starsText = stars ? `${stars} ${stars === 1 ? 'star' : 'stars'}` : '';
   // Rounded down, and only shown once it is large enough to mean something.
-  const downloads = repo.downloads >= 100
+  const downloadsMeta = repo.downloads >= 100
     ? `\n          <span class="meta-downloads">${(Math.floor(repo.downloads / 100) * 100).toLocaleString('en-US')}+ downloads</span>`
     : '';
   // Only featured work: other repos' homepages aren't all demos.
-  const demo = featured && repo.homepage
+  const demoLink = featured && repo.homepage
     ? `\n          <a class="project-demo" href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of ${escapeHtml(repo.name)} (opens in a new tab)</span></a>`
     : '';
   return `<p class="project-meta">
           <span class="meta-platform">${type.label}</span>
           <span class="meta-language">${escapeHtml(language)}</span>
-          <span class="meta-stars${starred}">${starsText}</span>${downloads}
-          <span>Updated <time datetime="${repo.pushed_at.slice(0, 10)}">${monthYear(repo.pushed_at)}</time></span>${demo}
+          <span class="meta-stars${starredClass}">${starsText}</span>${downloadsMeta}
+          <span>Updated <time datetime="${repo.pushed_at.slice(0, 10)}">${formatMonthYear(repo.pushed_at)}</time></span>${demoLink}
         </p>`;
 }
 
-const filterData = ({ type, languageSlug }) => `data-platform="${type.slug}" data-language="${languageSlug}"`;
+const renderFilterData = ({ type, languageSlug }) => `data-platform="${type.slug}" data-language="${languageSlug}"`;
 
 // The first row of screenshots is near the top of the page, so only the ones below it wait.
 function renderFeatured(project, index, heading) {
   const { summary, stack, image } = project.featured;
-  const lazy = index < 2 ? '' : ' loading="lazy"';
-  return `      <li class="project note" ${filterData(project)}>
-        <img class="project-shot" src="/assets/images/projects/${image.file}" alt="${escapeHtml(image.alt)}" width="800" height="450"${lazy}>
+  const lazyAttribute = index < 2 ? '' : ' loading="lazy"';
+  return `      <li class="project taped-card" ${renderFilterData(project)}>
+        <img class="project-shot" src="/assets/images/projects/${image.file}" alt="${escapeHtml(image.alt)}" width="800" height="450"${lazyAttribute}>
         ${renderName(project.repo, heading)}
         <p class="project-desc">${escapeHtml(summary)}</p>
         <p class="project-stack">${escapeHtml(stack)}</p>
@@ -194,7 +194,7 @@ function renderFeatured(project, index, heading) {
 function renderRow(project) {
   const { repo, type } = project;
   const description = repo.description ? `\n          <p class="project-desc">${escapeHtml(repo.description)}</p>` : '';
-  return `      <li class="project project-row" ${filterData(project)}>
+  return `      <li class="project project-row" ${renderFilterData(project)}>
         ${renderIcon(repo, type)}
         <div>
           ${renderName(repo, 'h3')}${description}
@@ -203,7 +203,7 @@ function renderRow(project) {
       </li>`;
 }
 
-function countBy(values) {
+function countValues(values) {
   const counts = new Map();
   for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1]);
@@ -213,11 +213,11 @@ function countBy(values) {
 function renderFilter(name, label, entries, labels) {
   const items = entries
     .map(([slug, count]) =>
-      `          <label class="menu-item"><input type="checkbox" data-group="${name}" value="${slug}"><span class="menu-label">${escapeHtml(labels.get(slug))}</span><span class="chip-count">${count}</span></label>`)
+      `          <label class="menu-item"><input type="checkbox" data-group="${name}" value="${slug}"><span class="menu-label">${escapeHtml(labels.get(slug))}</span><span class="menu-count">${count}</span></label>`)
     .join('\n');
   return `        <div class="filter">
           <button type="button" class="pill" id="pill-${name}" aria-expanded="false" aria-controls="menu-${name}">
-            ${ICONS[name]}<span>${label}</span><span class="pill-count" hidden></span>
+            ${PILL_ICONS[name]}<span>${label}</span><span class="pill-count" hidden></span>
           </button>
           <div class="menu" id="menu-${name}" role="group" aria-labelledby="pill-${name}" hidden>
 ${items}
@@ -235,7 +235,7 @@ function pickFeatured(projects) {
 }
 
 // Everything else is ordered by stars. Ties keep the newest first.
-function otherProjects(projects) {
+function sortOtherProjects(projects) {
   return projects
     .filter(({ repo }) => !FEATURED.some(({ name }) => name === repo.name))
     .sort((a, b) => b.repo.stargazers_count - a.repo.stargazers_count);
@@ -243,7 +243,7 @@ function otherProjects(projects) {
 
 function renderGroup(title, listClass, items) {
   return `<div class="project-group">
-        <h2 class="group-heading">${title}</h2>
+        <h2 class="project-group-title">${title}</h2>
       <ul class="${listClass}" role="list">
 ${items.join('\n')}
       </ul>
@@ -256,8 +256,8 @@ function renderProjectsBlock(projects) {
     labels.set(type.slug, type.label);
     if (language) labels.set(languageSlug, language);
   }
-  const platformEntries = countBy(projects.map((item) => item.type.slug));
-  const languageEntries = countBy(projects.filter((item) => item.language).map((item) => item.languageSlug));
+  const platformEntries = countValues(projects.map((item) => item.type.slug));
+  const languageEntries = countValues(projects.filter((item) => item.language).map((item) => item.languageSlug));
 
   return `<div class="filters">
 ${renderFilter('platform', 'Platform', platformEntries, labels)}
@@ -271,7 +271,7 @@ ${renderFilter('language', 'Language', languageEntries, labels)}
         // Here the first screenshot is the largest thing in the first view.
         return index === 0 ? card.replace('<img ', '<img fetchpriority="high" ') : card;
       }))}
-      ${renderGroup('more projects', 'project-rows', otherProjects(projects).map(renderRow))}`;
+      ${renderGroup('more projects', 'project-rows', sortOtherProjects(projects).map(renderRow))}`;
 }
 
 function renderFeaturedBlock(projects) {

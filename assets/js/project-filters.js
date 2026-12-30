@@ -1,116 +1,115 @@
-// Platform and language filters for the project list.
-// The list is plain HTML, so without JavaScript every project is still visible.
+// The project list is plain HTML, so without JavaScript every project is still visible.
 
-const filters = document.querySelector('.filters');
+const filterBar = document.querySelector('.filters');
 
-if (filters) {
+if (filterBar) {
   const GROUPS = ['platform', 'language'];
 
   const main = document.getElementById('main');
-  const groups = [...document.querySelectorAll('.project-group')];
-  const statusLine = document.querySelector('.filter-status');
+  const projectGroups = [...document.querySelectorAll('.project-group')];
+  const status = document.querySelector('.filter-status');
   const emptyState = document.querySelector('.filter-empty');
-  const resetButton = filters.querySelector('.filter-reset');
-  const filterEls = [...filters.querySelectorAll('.filter')];
-  const boxes = [...filters.querySelectorAll('input[type="checkbox"]')];
-  const rows = [...document.querySelectorAll('.project')];
+  const resetButton = filterBar.querySelector('.filter-reset');
+  const filters = [...filterBar.querySelectorAll('.filter')];
+  const checkboxes = [...filterBar.querySelectorAll('input[type="checkbox"]')];
+  const projects = [...document.querySelectorAll('.project')];
 
   const readSelection = () => Object.fromEntries(GROUPS.map((group) =>
-    [group, new Set(boxes.filter((box) => box.dataset.group === group && box.checked).map((box) => box.value))]));
+    [group, new Set(checkboxes.filter((box) => box.dataset.group === group && box.checked).map((box) => box.value))]));
 
-  // A row carries its choices as data-platform and data-language.
-  const passes = (row, selection, skipGroup) =>
-    GROUPS.every((group) => group === skipGroup || selection[group].size === 0 || selection[group].has(row.dataset[group]));
+  // A project carries its choices as data-platform and data-language.
+  const matchesSelection = (project, selection, skippedGroup) =>
+    GROUPS.every((group) =>
+      group === skippedGroup || selection[group].size === 0 || selection[group].has(project.dataset[group]));
 
   function updateOptions(selection) {
-    for (const box of boxes) {
+    for (const box of checkboxes) {
       const { group } = box.dataset;
       // What this box would add, based on the other group's current choice.
-      const count = rows.filter((row) => passes(row, selection, group) && row.dataset[group] === box.value).length;
-      box.closest('.menu-item').querySelector('.chip-count').textContent = count;
-      box.disabled = count === 0 && !box.checked;
+      const optionCount = projects.filter((project) =>
+        matchesSelection(project, selection, group) && project.dataset[group] === box.value).length;
+      box.closest('.menu-item').querySelector('.menu-count').textContent = optionCount;
+      box.disabled = optionCount === 0 && !box.checked;
     }
   }
 
   function updatePills(selection) {
-    for (const filter of filterEls) {
+    for (const filter of filters) {
       const pill = filter.querySelector('.pill');
       const badge = pill.querySelector('.pill-count');
-      const total = selection[filter.querySelector('input').dataset.group].size;
-      pill.toggleAttribute('data-active', total > 0);
-      badge.hidden = total === 0;
-      badge.textContent = total;
+      const selectedCount = selection[filter.querySelector('input').dataset.group].size;
+      pill.toggleAttribute('data-active', selectedCount > 0);
+      badge.hidden = selectedCount === 0;
+      badge.textContent = selectedCount;
 
-      // Say why options are greyed out.
-      const note = filter.querySelector('.menu-note');
-      const greyed = [...filter.querySelectorAll('input')].some((box) => box.disabled);
-      note.textContent = greyed ? 'Greyed options would show nothing with your other choice.' : '';
-      note.hidden = !greyed;
+      const menuNote = filter.querySelector('.menu-note');
+      const hasDisabledOption = [...filter.querySelectorAll('input')].some((box) => box.disabled);
+      menuNote.textContent = hasDisabledOption ? 'Greyed options would show nothing with your other choice.' : '';
+      menuNote.hidden = !hasDisabledOption;
     }
   }
 
   // Keeps the choices in the address, so a reload or a shared link shows the same list.
   function saveToUrl(selection) {
-    const params = new URLSearchParams(GROUPS.flatMap((group) => [...selection[group]].map((value) => [group, value])));
-    history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+    const query = new URLSearchParams(GROUPS.flatMap((group) => [...selection[group]].map((value) => [group, value])));
+    history.replaceState(null, '', query.size ? `?${query}` : location.pathname);
   }
 
-  function update() {
+  function updateList() {
     const selection = readSelection();
-    for (const row of rows) row.hidden = !passes(row, selection);
+    for (const project of projects) project.hidden = !matchesSelection(project, selection);
     // A group with nothing left to show would leave its heading alone on the page.
-    for (const group of groups) group.hidden = !group.querySelector('.project:not([hidden])');
+    for (const group of projectGroups) group.hidden = !group.querySelector('.project:not([hidden])');
     updateOptions(selection);
     updatePills(selection);
-
-    // With a single platform chosen, every project would show the same platform.
     main.toggleAttribute('data-platform-filtered', selection.platform.size === 1);
 
-    const shown = rows.filter((row) => !row.hidden).length;
-    const narrowed = GROUPS.some((group) => selection[group].size > 0);
-    statusLine.textContent = narrowed ? `showing ${shown} of ${rows.length} projects` : `${rows.length} projects`;
-    emptyState.hidden = shown > 0;
-    resetButton.hidden = !narrowed;
+    const shownCount = projects.filter((project) => !project.hidden).length;
+    const isFiltered = GROUPS.some((group) => selection[group].size > 0);
+    status.textContent = isFiltered
+      ? `showing ${shownCount} of ${projects.length} projects`
+      : `${projects.length} projects`;
+    emptyState.hidden = shownCount > 0;
+    resetButton.hidden = !isFiltered;
     saveToUrl(selection);
   }
 
-  function clearAll() {
-    for (const box of boxes) box.checked = false;
-    update();
+  function clearFilters() {
+    for (const box of checkboxes) box.checked = false;
+    updateList();
   }
 
-  function setMenuOpen(filter, open) {
-    filter.querySelector('.pill').setAttribute('aria-expanded', String(open));
-    filter.querySelector('.menu').hidden = !open;
+  function setMenuOpen(filter, isOpen) {
+    filter.querySelector('.pill').setAttribute('aria-expanded', String(isOpen));
+    filter.querySelector('.menu').hidden = !isOpen;
   }
 
   function closeMenus(except) {
-    for (const filter of filterEls) if (filter !== except) setMenuOpen(filter, false);
+    for (const filter of filters) if (filter !== except) setMenuOpen(filter, false);
   }
 
-  filters.addEventListener('click', (event) => {
+  filterBar.addEventListener('click', (event) => {
     const pill = event.target.closest('.filter .pill');
     if (pill) {
       const filter = pill.closest('.filter');
-      const opening = pill.getAttribute('aria-expanded') !== 'true';
+      const isOpening = pill.getAttribute('aria-expanded') !== 'true';
       closeMenus(filter);
-      setMenuOpen(filter, opening);
+      setMenuOpen(filter, isOpening);
     }
-    if (event.target.closest('.filter-reset')) clearAll();
+    if (event.target.closest('.filter-reset')) clearFilters();
   });
 
-  filters.addEventListener('change', update);
+  filterBar.addEventListener('change', updateList);
 
   emptyState.addEventListener('click', (event) => {
-    if (event.target.closest('.filter-clear')) clearAll();
+    if (event.target.closest('.filter-clear')) clearFilters();
   });
 
-  // Clicking anywhere else closes an open menu.
   document.addEventListener('click', (event) => {
     if (!event.target.closest('.filter')) closeMenus();
   });
 
-  filters.addEventListener('keydown', (event) => {
+  filterBar.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     const filter = event.target.closest('.filter');
     if (!filter || filter.querySelector('.menu').hidden) return;
@@ -120,13 +119,12 @@ if (filters) {
 
   // Tabbing out of a menu closes it. A click on its own label moves focus to nowhere for a moment,
   // so only a move to another element counts.
-  filters.addEventListener('focusout', (event) => {
+  filterBar.addEventListener('focusout', (event) => {
     const filter = event.target.closest('.filter');
     if (filter && event.relatedTarget && !filter.contains(event.relatedTarget)) setMenuOpen(filter, false);
   });
 
-  // Start from the choices in the address, if there are any.
-  const params = new URLSearchParams(location.search);
-  for (const box of boxes) box.checked = params.getAll(box.dataset.group).includes(box.value);
-  update();
+  const query = new URLSearchParams(location.search);
+  for (const box of checkboxes) box.checked = query.getAll(box.dataset.group).includes(box.value);
+  updateList();
 }
