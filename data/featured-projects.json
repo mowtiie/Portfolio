@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Barangay-RMS",
+    "summary": "Census records and online document requests for Barangay Balibago, Lian. Residents request documents and reserve the court online. BSIT capstone presented to the barangay; I was a full-stack developer in a team of four and built the core modules.",
+    "stack": "PHP, MySQL, JavaScript",
+    "image": {
+      "file": "barangay-rms.webp",
+      "alt": "Resident records table with sample data"
+    }
+  },
+  {
+    "name": "Centsation",
+    "summary": "Offline savings tracker for Android with goals, deadlines and backups. No account, no ads and no internet permission.",
+    "stack": "Java, SQLite, Material 3",
+    "image": {
+      "file": "centsation.webp",
+      "alt": "Three phone screens: the savings list, a new transaction and a new saving"
+    }
+  },
+  {
+    "name": "Spinebound",
+    "summary": "Offline EPUB reader for Android with highlights, notes, read aloud and tablet layouts.",
+    "stack": "Kotlin, Jetpack Compose, Room",
+    "image": {
+      "file": "spinebound.webp",
+      "alt": "Three phone screens: the library, a book page and the book details"
+    }
+  },
+  {
+    "name": "Saleling",
+    "summary": "Point-of-sale and inventory system for a clothing store, with admin and cashier roles. A school team project where I built the core modules as a full-stack developer.",
+    "stack": "C#, Windows Forms, SQL Server",
+    "image": {
+      "file": "saleling.webp",
+      "alt": "Admin dashboard with sales, product and low stock totals"
+    }
+  }
+]

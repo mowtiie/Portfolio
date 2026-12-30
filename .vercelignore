@@ -1,0 +1,4 @@
+# Only the site is served; these build it.
+/.github
+/data
+/scripts

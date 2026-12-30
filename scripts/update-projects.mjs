@@ -1,7 +1,7 @@
 // Refreshes the project ledger from your public GitHub repos.
 // Usage: node scripts/update-projects.mjs [--cached]
 // The site itself needs no build step: this only rewrites static HTML.
-// The fetched repos are saved to scripts/projects.json. --cached renders from that file instead of calling the API.
+// The fetched repos are saved to data/projects.json. --cached renders from that file instead of calling the API.
 //
 // It fills the <!-- projects:start --> ... <!-- projects:end --> block in projects/index.html
 // with the filters, the featured work and every other project, and the <!-- featured:start --> block
@@ -12,39 +12,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 const USER = 'mowtiie';
 const PROJECTS_PAGE = new URL('../projects/index.html', import.meta.url);
 const HOME_PAGE = new URL('../index.html', import.meta.url);
-const CACHE_FILE = new URL('./projects.json', import.meta.url);
+const CACHE_FILE = new URL('../data/projects.json', import.meta.url);
 
 // Repos that are not projects (profile README, this site).
 const EXCLUDE = new Set(['mowtiie', 'Portfolio']);
 
-// The projects shown large, with a screenshot in screenshots/, in this order.
-// Their text is written here because it has to say more than the repo description.
-const FEATURED = [
-  {
-    name: 'Barangay-RMS',
-    summary: 'Census records and online document requests for Barangay Balibago, Lian. Residents request documents and reserve the court online. BSIT capstone presented to the barangay; I was a full-stack developer in a team of four and built the core modules.',
-    stack: 'PHP, MySQL, JavaScript',
-    image: { file: 'barangay-rms.webp', alt: 'Resident records table with sample data' },
-  },
-  {
-    name: 'Centsation',
-    summary: 'Offline savings tracker for Android with goals, deadlines and backups. No account, no ads and no internet permission.',
-    stack: 'Java, SQLite, Material 3',
-    image: { file: 'centsation.webp', alt: 'Three phone screens: the savings list, a new transaction and a new saving' },
-  },
-  {
-    name: 'Spinebound',
-    summary: 'Offline EPUB reader for Android with highlights, notes, read aloud and tablet layouts.',
-    stack: 'Kotlin, Jetpack Compose, Room',
-    image: { file: 'spinebound.webp', alt: 'Three phone screens: the library, a book page and the book details' },
-  },
-  {
-    name: 'Saleling',
-    summary: 'Point-of-sale and inventory system for a clothing store, with admin and cashier roles. A school team project where I built the core modules as a full-stack developer.',
-    stack: 'C#, Windows Forms, SQL Server',
-    image: { file: 'saleling.webp', alt: 'Admin dashboard with sales, product and low stock totals' },
-  },
-];
+// The projects shown large, with a screenshot, in this order.
+// Their text is written by hand because it has to say more than the repo description.
+const FEATURED = JSON.parse(await readFile(new URL('../data/featured-projects.json', import.meta.url), 'utf8'));
 
 // Release assets that are the app itself, so signatures and mapping files aren't counted as downloads.
 const APP_ASSET = /\.(apk|exe|msi|zip|appimage)$/i;
@@ -52,7 +27,7 @@ const APP_ASSET = /\.(apk|exe|msi|zip|appimage)$/i;
 // GitHub reports these repos by the language with the most bytes, which isn't the one they're written in.
 const LANGUAGES = { CheckMate: 'C#' };
 
-// Each icon says what its project is for. The names are symbols in icons/symbols.svg.
+// Each icon says what its project is for. The names are symbols in assets/icons/symbols.svg.
 // A repo that isn't listed gets its platform's symbol.
 const PROJECT_ICONS = {
   Appareal: 'shirt',
@@ -172,7 +147,7 @@ function toProject(repo) {
 
 // Decorative, because the project name next to it says what this is.
 function renderIcon({ name }, { symbol }) {
-  return `<svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/icons/symbols.svg#${PROJECT_ICONS[name] ?? symbol}"/></svg>`;
+  return `<svg class="project-icon" width="28" height="28" aria-hidden="true"><use href="/assets/icons/symbols.svg#${PROJECT_ICONS[name] ?? symbol}"/></svg>`;
 }
 
 const newTab = '<span class="visually-hidden"> (opens in a new tab)</span>';
@@ -208,7 +183,7 @@ function renderFeatured(project, index, heading) {
   const { summary, stack, image } = project.featured;
   const lazy = index < 2 ? '' : ' loading="lazy"';
   return `      <li class="project note" ${filterData(project)}>
-        <img class="project-shot" src="/screenshots/${image.file}" alt="${escapeHtml(image.alt)}" width="800" height="450"${lazy}>
+        <img class="project-shot" src="/assets/images/projects/${image.file}" alt="${escapeHtml(image.alt)}" width="800" height="450"${lazy}>
         ${renderName(project.repo, heading)}
         <p class="project-desc">${escapeHtml(summary)}</p>
         <p class="project-stack">${escapeHtml(stack)}</p>
