@@ -254,6 +254,8 @@ main > section > :not(.section-title) { grid-column: 2; }
   inline-size: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  /* The face is left of center in the file, which shows on the white tile in dark mode. */
+  object-position: 22% 50%;
 }
 
 .intro-about {
