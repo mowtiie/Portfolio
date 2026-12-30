@@ -22,7 +22,7 @@ const EXCLUDE = new Set(['mowtiie', 'Portfolio']);
 const FEATURED = [
   {
     name: 'Barangay-RMS',
-    summary: 'Census records and online document requests for Barangay Balibago, Lian. Residents request documents and reserve the court online. BSIT capstone project.',
+    summary: 'Census records and online document requests for Barangay Balibago, Lian. Residents request documents and reserve the court online. BSIT capstone presented to the barangay; I was a full-stack developer in a team of four.',
     stack: 'PHP, MySQL, JavaScript',
     image: { file: 'barangay-rms.webp', alt: 'Resident records table with sample data' },
   },
@@ -40,7 +40,7 @@ const FEATURED = [
   },
   {
     name: 'Saleling',
-    summary: 'Point-of-sale and inventory system for a clothing store, with admin and cashier roles.',
+    summary: 'Point-of-sale and inventory system for a clothing store, with admin and cashier roles. A school team project where I was a full-stack developer.',
     stack: 'C#, Windows Forms, SQL Server',
     image: { file: 'saleling.webp', alt: 'Admin dashboard with sales, product and low stock totals' },
   },

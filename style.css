@@ -644,6 +644,12 @@ main > section > :not(.section-title) {
   font-weight: 600;
 }
 
+.season-app {
+  margin-block: -0.25rem 1rem;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
 /* One note per season. Its rounds run in order, so the length of the line shows how far the team got. */
 .season-list {
   display: grid;
