@@ -51,6 +51,7 @@
   "skills": [
     {
       "group": "languages",
+      "icon": "code",
       "items": [
         "Java",
         "Kotlin",
@@ -65,6 +66,7 @@
     },
     {
       "group": "frameworks and libraries",
+      "icon": "layers",
       "items": [
         "Android SDK",
         "Jetpack Compose",
@@ -78,6 +80,7 @@
     },
     {
       "group": "databases and backend",
+      "icon": "database",
       "items": [
         "SQLite",
         "MySQL",
@@ -88,6 +91,7 @@
     },
     {
       "group": "tools",
+      "icon": "tool",
       "items": [
         "Git",
         "Docker"

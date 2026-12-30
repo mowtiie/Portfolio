@@ -1,5 +1,8 @@
 export const NEW_TAB_NOTE = '<span class="visually-hidden"> (opens in a new tab)</span>';
 
+export const renderIcon = (name) =>
+  `<svg class="icon" aria-hidden="true"><use href="/assets/icons/icons.svg#${name}"/></svg>`;
+
 export const escapeHtml = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

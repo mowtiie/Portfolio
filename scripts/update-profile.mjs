@@ -5,7 +5,7 @@
 // An empty list renders no markup, so a section only appears once it has an entry.
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { escapeHtml, NEW_TAB_NOTE, replaceBlock } from './lib/html.mjs';
+import { escapeHtml, NEW_TAB_NOTE, renderIcon, replaceBlock } from './lib/html.mjs';
 import { getFullLevel, getPlainLevel, LEVELS } from './lib/levels.mjs';
 
 const HOME_PAGE = new URL('../index.html', import.meta.url);
@@ -39,9 +39,16 @@ function renderRow(label, detail, detailClass = 'row-detail date-range') {
         </li>`;
 }
 
-function renderSection(id, title, body, hasAnchor = false) {
+function renderSection(id, title, body, { hasAnchor = false, moreLink = '' } = {}) {
+  const heading = `<h2 class="section-title" id="${id}-title">${title}</h2>`;
+  const head = moreLink
+    ? `<div class="section-head">
+        ${heading}
+        <p class="section-more">${moreLink}</p>
+      </div>`
+    : heading;
   return `<section${hasAnchor ? ` id="${id}"` : ''} aria-labelledby="${id}-title">
-      <h2 class="section-title" id="${id}-title">${title}</h2>
+      ${head}
 ${body}
     </section>`;
 }
@@ -54,7 +61,7 @@ function renderExperience(jobs) {
   if (!jobs.length) return '';
   const rows = jobs.map(({ title, organization, start, end }) =>
     renderRow(`${escapeHtml(title)}, ${escapeHtml(organization)}`, renderPeriod(start, end, renderMonth)));
-  return renderSection('experience', 'experience', renderRows(rows), true);
+  return renderSection('experience', 'experience', renderRows(rows), { hasAnchor: true });
 }
 
 function renderCertifications(certifications) {
@@ -63,22 +70,22 @@ function renderCertifications(certifications) {
     const name = url ? renderExternalLink(url, title) : escapeHtml(title);
     return renderRow(`${name}, ${escapeHtml(issuer)}`, renderMonth(date));
   });
-  return renderSection('certifications', 'certifications', renderRows(rows), true);
+  return renderSection('certifications', 'certifications', renderRows(rows), { hasAnchor: true });
 }
 
 function renderEducation(schools) {
   const renderYear = (year) => renderTime(year, year);
   const rows = schools.map(({ title, school, start, end }) =>
     renderRow(`${escapeHtml(title)}, ${escapeHtml(school)}`, renderPeriod(start, end, renderYear)));
-  return renderSection('education', 'education', renderRows(rows), true);
+  return renderSection('education', 'education', renderRows(rows), { hasAnchor: true });
 }
 
 function renderSkills(groups) {
-  const rows = groups.map(({ group, items }) => `        <div class="skill-group">
-          <dt class="skill-group-title">${escapeHtml(group)}</dt>
+  const rows = groups.map(({ group, icon, items }) => `        <div class="skill-group">
+          <dt class="skill-group-title">${renderIcon(icon)}${escapeHtml(group)}</dt>
           <dd>${escapeHtml(items.join(', '))}</dd>
         </div>`);
-  return renderSection('skills', 'skills', `      <dl>
+  return renderSection('skills', 'skills', `      <dl class="skill-list split">
 ${rows.join('\n')}
       </dl>`);
 }
@@ -97,26 +104,29 @@ function collectRecord({ years }) {
   return [...record.values()].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
 }
 
-function describeTimes(count) {
-  const words = ['once', 'twice', 'three times', 'four times', 'five times'];
-  return words[count - 1] ?? `${count} times`;
-}
-
-function describeRecord(competition) {
-  const phrases = collectRecord(competition).map(({ level, result, years }) =>
-    result === 'Champion' ? `${getPlainLevel(level)} champion ${describeTimes(years.length)}` : `a ${getPlainLevel(level)} qualifier`);
-  return phrases.length > 1 ? `${phrases.slice(0, -1).join(', ')} and ${phrases.at(-1)}` : phrases[0] ?? '';
+function renderRecordRow({ level, result, years }) {
+  const isWin = result === 'Champion';
+  const label = `${capitalize(getPlainLevel(level))} ${isWin ? 'champion' : 'qualifier'}`;
+  return renderRow(`${renderIcon(isWin ? 'trophy' : 'flag')}${label}`, years.join(', '), 'row-detail');
 }
 
 function renderAwardsSummary({ competitions, awards }) {
   if (!competitions.length && !awards.length) return '';
-  const paragraphs = competitions.map((competition) => {
-    const record = describeRecord(competition);
-    return `      <p class="section-intro">${escapeHtml(competition.summary)}${record ? `: ${record}` : ''}. ${escapeHtml(competition.role)}</p>`;
+  const summaries = competitions.map((competition) => {
+    const rows = collectRecord(competition).map(renderRecordRow);
+    const intro = `      <p class="section-intro">${escapeHtml(competition.summary)}.</p>`;
+    return rows.length ? `${intro}\n${renderRows(rows)}` : intro;
   });
-  const body = `${paragraphs.join('\n')}
-      <p class="section-more"><a href="/awards/">All results</a></p>`;
-  return renderSection('awards', 'awards', body);
+  return renderSection('awards', 'awards', summaries.join('\n'), { moreLink: '<a href="/awards/">All results</a>' });
+}
+
+// Two sections side by side. If one is empty, the other takes the full width.
+function renderPair(first, second) {
+  if (!first || !second) return first || second;
+  const columns = [first, second].map((section) => section.replace(/\n(?=.)/g, '\n  '));
+  return `<div class="split split-sections">
+      ${columns.join('\n\n      ')}
+    </div>`;
 }
 
 function renderRound({ level, result, date, venue }) {
@@ -168,9 +178,8 @@ function renderOtherAwards(awards) {
 
 function renderHome(html, profile) {
   const sections = [
-    renderAwardsSummary(profile),
+    renderPair(renderAwardsSummary(profile), renderEducation(profile.education)),
     renderSkills(profile.skills),
-    renderEducation(profile.education),
     renderCertifications(profile.certifications),
   ].filter(Boolean).join('\n\n    ');
   const withExperience = replaceBlock(html, 'experience', renderExperience(profile.experience), '    ');

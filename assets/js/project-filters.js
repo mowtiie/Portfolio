@@ -74,9 +74,30 @@ if (filterBar) {
     saveToUrl(selection);
   }
 
+  let latestTransition = null;
+
+  const nameProjects = (isNamed) => projects.forEach((project, index) => {
+    project.style.viewTransitionName = isNamed ? `project-${index}` : '';
+  });
+
+  // Projects are only named while they move, so page navigation doesn't animate them one by one.
+  function animateList() {
+    nameProjects(true);
+    const transition = updateWithTransition(updateList);
+    latestTransition = transition;
+    if (!transition) {
+      nameProjects(false);
+      return;
+    }
+    // A newer change takes over the names, so only the last one removes them.
+    transition.finished.finally(() => {
+      if (latestTransition === transition) nameProjects(false);
+    });
+  }
+
   function clearFilters() {
     for (const box of checkboxes) box.checked = false;
-    updateList();
+    animateList();
   }
 
   function setMenuOpen(filter, isOpen) {
@@ -99,7 +120,7 @@ if (filterBar) {
     if (event.target.closest('.filter-reset')) clearFilters();
   });
 
-  filterBar.addEventListener('change', updateList);
+  filterBar.addEventListener('change', animateList);
 
   emptyState.addEventListener('click', (event) => {
     if (event.target.closest('.filter-clear')) clearFilters();

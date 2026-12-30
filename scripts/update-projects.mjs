@@ -8,7 +8,7 @@
 // in index.html with the featured work.
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { escapeHtml, NEW_TAB_NOTE, replaceBlock } from './lib/html.mjs';
+import { escapeHtml, NEW_TAB_NOTE, renderIcon, replaceBlock } from './lib/html.mjs';
 
 const USER = 'mowtiie';
 const PROJECTS_PAGE = new URL('../projects/index.html', import.meta.url);
@@ -31,13 +31,13 @@ const OVERRIDES = JSON.parse(await readFile(new URL('../data/project-overrides.j
 
 // Application type, taken from the first rule whose topics match a repo.
 const TYPES = [
-  { slug: 'android-app', label: 'Android app', topics: ['android'] },
-  { slug: 'discord-bot', label: 'Discord bot', topics: ['discord-bot'] },
-  { slug: 'desktop-app', label: 'Desktop app', topics: ['desktop', 'gtk4', 'windows', 'linux'] },
-  { slug: 'web-app', label: 'Web app', topics: ['website', 'aspnet-core', 'web-api', 'php'] },
-  { slug: 'cli', label: 'Command-line tool', topics: ['cli'] },
+  { slug: 'android-app', label: 'Android app', icon: 'smartphone', topics: ['android'] },
+  { slug: 'discord-bot', label: 'Discord bot', icon: 'message', topics: ['discord-bot'] },
+  { slug: 'desktop-app', label: 'Desktop app', icon: 'monitor', topics: ['desktop', 'gtk4', 'windows', 'linux'] },
+  { slug: 'web-app', label: 'Web app', icon: 'globe', topics: ['website', 'aspnet-core', 'web-api', 'php'] },
+  { slug: 'cli', label: 'Command-line tool', icon: 'terminal', topics: ['cli'] },
 ];
-const OTHER = { slug: 'other', label: 'Other' };
+const OTHER = { slug: 'other', label: 'Other', icon: 'code' };
 
 // Fewer stars than this say nothing useful, so they aren't shown.
 const MIN_STARS = 10;
@@ -115,22 +115,26 @@ function renderName({ title, html_url }, heading) {
 
 function renderMeta({ repo, type, language, featured }) {
   const stars = repo.stargazers_count;
-  const starsMeta = stars >= MIN_STARS ? `\n          <span class="meta-stars">${stars} stars</span>` : '';
+  const starsMeta = stars >= MIN_STARS ? `\n          <span class="meta-stars">${renderIcon('star')}${stars} stars</span>` : '';
   // Rounded down, and only shown once it is large enough to mean something.
   const downloadsMeta = repo.downloads >= 100
-    ? `\n          <span class="meta-downloads">${(Math.floor(repo.downloads / 100) * 100).toLocaleString('en-US')}+ downloads</span>`
+    ? `\n          <span class="meta-downloads">${renderIcon('download')}${(Math.floor(repo.downloads / 100) * 100).toLocaleString('en-US')}+ downloads</span>`
     : '';
   // Only featured work: other repos' homepages aren't all demos.
   const demoLink = featured && repo.homepage
-    ? `\n          <a class="project-link" href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of ${escapeHtml(repo.name)} (opens in a new tab)</span></a>`
+    ? `\n            <a class="project-link" href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener">${renderIcon('external-link')}Live demo<span class="visually-hidden"> of ${escapeHtml(repo.name)} (opens in a new tab)</span></a>`
     : '';
   const downloadLink = repo.apk_url
-    ? `\n          <a class="project-link" href="${escapeHtml(repo.apk_url)}">Download for Android<span class="visually-hidden">: ${escapeHtml(repo.name)}</span></a>`
+    ? `\n            <a class="project-link" href="${escapeHtml(repo.apk_url)}">${renderIcon('download')}Download for Android<span class="visually-hidden">: ${escapeHtml(repo.name)}</span></a>`
     : '';
-  return `<p class="project-meta">
-          <span class="meta-platform">${type.label}</span>
-          <span class="meta-language">${escapeHtml(language)}</span>${starsMeta}${downloadsMeta}
-          <span>Updated <time datetime="${repo.pushed_at.slice(0, 10)}">${formatMonthYear(repo.pushed_at)}</time></span>${demoLink}${downloadLink}
+  // Featured projects already name the language in their stack line.
+  const languageMeta = featured ? '' : `\n          <span class="meta-language">${escapeHtml(language)}</span>`;
+  const links = demoLink || downloadLink
+    ? `\n          <span class="project-links">${demoLink}${downloadLink}\n          </span>`
+    : '';
+  return `<p class="project-meta">${links}
+          <span class="meta-platform">${renderIcon(type.icon)}${type.label}</span>${languageMeta}${starsMeta}${downloadsMeta}
+          <span>Updated <time datetime="${repo.pushed_at.slice(0, 10)}">${formatMonthYear(repo.pushed_at)}</time></span>
         </p>`;
 }
 
@@ -232,10 +236,13 @@ ${renderFilter('language', 'Language', languageEntries, labels)}
 }
 
 function renderFeaturedBlock(projects) {
-  return `<ul class="project-list" role="list">
+  return `<div class="section-head">
+        <h2 class="section-title" id="work-title">featured projects</h2>
+        <p class="section-more"><a href="/projects/">All ${projects.length} projects</a></p>
+      </div>
+      <ul class="project-list" role="list">
 ${pickFeatured(projects).map((project, index) => renderFeatured(project, index, 'h3')).join('\n')}
-      </ul>
-      <p class="section-more"><a href="/projects/">All ${projects.length} projects</a></p>`;
+      </ul>`;
 }
 
 async function writeBlock(file, name, content) {
