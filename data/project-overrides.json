@@ -1,0 +1,8 @@
+{
+  "CheckMate": { "language": "C#" },
+  "Faithful": { "description": "Private, offline notes app for saving a thought before it slips away." },
+  "Faithfully-App": {
+    "title": "Faithfully",
+    "description": "Private website for letters and photos, with an Android app for adding to it."
+  }
+}

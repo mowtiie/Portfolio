@@ -9,8 +9,8 @@
       "summary": "Codefest, the Android app hackathon at STI's Tagisan ng Talino",
       "role": "I led my team every year and worked on back-end development in Java, the SQLite database and the UI in XML.",
       "intro": [
-        "Codefest is the Android app hackathon at STI's Tagisan ng Talino. Teams of two or three build a working app in Java or Kotlin, and winners advance from local to cluster to national. I led my team every academic year and worked on back-end development in Java, the SQLite database and the UI in XML.",
-        "In the 2026–27 local and cluster rounds, teams have six hours and are scored on functionality (40%), general appeal (35%) and performance (25%)."
+        "Codefest is the Android app hackathon at STI's Tagisan ng Talino. Teams of two or three build a working app in Java or Kotlin, and winners advance from the school (local) round to regional (cluster) to national. I led my team every academic year and worked on back-end development in Java, the SQLite database and the UI in XML.",
+        "In the 2026–27 school and regional rounds, teams have six hours and are scored on functionality (40%), general appeal (35%) and performance (25%)."
       ],
       "years": [
         {
@@ -31,7 +31,7 @@
         },
         {
           "year": "2024–25",
-          "app": { "description": "an apparel e-commerce app" },
+          "app": { "name": "Appareal", "url": "https://github.com/mowtiie/Appareal", "description": "a clothing store app" },
           "rounds": [
             { "level": "local", "result": "Champion", "date": "2025-03-03", "venue": "STI College Balayan" },
             { "level": "cluster", "result": "Champion", "date": "2025-04-04", "venue": "STI College Las Piñas" },
@@ -54,10 +54,11 @@
       "items": [
         "Java",
         "Kotlin",
-        "Python",
+        "XML",
         "PHP",
-        "C#",
         "JavaScript",
+        "C#",
+        "Python",
         "HTML",
         "CSS"
       ]
@@ -65,11 +66,12 @@
     {
       "group": "frameworks and libraries",
       "items": [
+        "Android SDK",
         "Jetpack Compose",
         "Material 3",
         "Room",
-        "ASP.NET Core",
         "Windows Forms",
+        "ASP.NET Core",
         "GTK4",
         "discord.py"
       ]

@@ -27,7 +27,7 @@ The projects page and the featured projects on the home page are generated from 
 node scripts/update-projects.mjs
 ```
 
-This needs Node 18 or newer. It fetches the repos, saves them to `data/projects.json`, and rewrites the project lists in `projects/index.html` and `index.html`. The featured projects and their text are in `data/featured-projects.json`, with screenshots in `assets/images/projects/`.
+This needs Node 18 or newer. It fetches the repos, saves them to `data/projects.json`, and rewrites the project lists in `projects/index.html` and `index.html`. The featured projects and their text are in `data/featured-projects.json`, with screenshots in `assets/images/projects/`. `data/project-overrides.json` corrects names, descriptions and languages that don't read well on GitHub.
 
 The skills list on the home page comes from `data/profile.json`.
 

@@ -15,8 +15,9 @@ const PROJECTS_PAGE = new URL('../projects/index.html', import.meta.url);
 const HOME_PAGE = new URL('../index.html', import.meta.url);
 const CACHE_FILE = new URL('../data/projects.json', import.meta.url);
 
-// Repos that are not projects (profile README, this site).
-const EXCLUDE = new Set(['mowtiie', 'Portfolio']);
+// Repos that are not projects of their own: the profile README, this site, editor settings,
+// and the website half of Faithfully, which is listed once under its app.
+const EXCLUDE = new Set(['mowtiie', 'Portfolio', 'Neovim-Config', 'Faithfully-Web']);
 
 // The projects shown large, with a screenshot, in this order.
 // Their text is written by hand because it has to say more than the repo description.
@@ -25,8 +26,8 @@ const FEATURED = JSON.parse(await readFile(new URL('../data/featured-projects.js
 // Release assets that are the app itself, so signatures and mapping files aren't counted as downloads.
 const APP_ASSET = /\.(apk|exe|msi|zip|appimage)$/i;
 
-// GitHub reports these repos by the language with the most bytes, which isn't the one they're written in.
-const LANGUAGES = { CheckMate: 'C#' };
+// Corrections for repos whose name, description or main language on GitHub doesn't read well here.
+const OVERRIDES = JSON.parse(await readFile(new URL('../data/project-overrides.json', import.meta.url), 'utf8'));
 
 // Application type, taken from the first rule whose topics match a repo.
 const TYPES = [
@@ -35,12 +36,11 @@ const TYPES = [
   { slug: 'desktop-app', label: 'Desktop app', topics: ['desktop', 'gtk4', 'windows', 'linux'] },
   { slug: 'web-app', label: 'Web app', topics: ['website', 'aspnet-core', 'web-api', 'php'] },
   { slug: 'cli', label: 'Command-line tool', topics: ['cli'] },
-  { slug: 'config', label: 'Config', topics: ['dotfiles', 'neovim', 'neovim-config'] },
 ];
 const OTHER = { slug: 'other', label: 'Other' };
 
-// Projects with at least this many stars get a stronger star count.
-const STARRED_AT = 10;
+// Fewer stars than this say nothing useful, so they aren't shown.
+const MIN_STARS = 10;
 
 const slugify = (text) =>
   text.toLowerCase().replace(/#/g, '-sharp').replace(/\+/g, '-plus').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -67,12 +67,18 @@ async function fetchAll(path) {
   return items;
 }
 
-async function fetchDownloads(name) {
+async function fetchReleaseInfo(name) {
   const releases = await fetchAll(`repos/${USER}/${name}/releases?per_page=100`);
-  return releases
+  const downloads = releases
     .flatMap((release) => release.assets)
     .filter((asset) => APP_ASSET.test(asset.name))
     .reduce((total, asset) => total + asset.download_count, 0);
+  // Releases come newest first.
+  const apk = releases
+    .filter((release) => !release.prerelease)
+    .flatMap((release) => release.assets)
+    .find((asset) => asset.name.endsWith('.apk'));
+  return { downloads, apk_url: apk?.browser_download_url };
 }
 
 // Keeps only the fields the page uses, so the cache stays small and its diffs stay readable.
@@ -85,7 +91,7 @@ async function fetchRepos() {
     .map(({ name, description, html_url, homepage, language, topics, stargazers_count, pushed_at }) =>
       ({ name, description, html_url, homepage, language, topics, stargazers_count, pushed_at }));
   for (const repo of repos) {
-    if (FEATURED.some(({ name }) => name === repo.name)) repo.downloads = await fetchDownloads(repo.name);
+    if (FEATURED.some(({ name }) => name === repo.name)) Object.assign(repo, await fetchReleaseInfo(repo.name));
   }
   return repos;
 }
@@ -99,31 +105,32 @@ async function loadRepos() {
 }
 
 function toProject(repo) {
-  const language = LANGUAGES[repo.name] ?? repo.language ?? '';
-  return { repo, type: getType(repo), language, languageSlug: language ? slugify(language) : '' };
+  const { language = repo.language ?? '', title = repo.name, description = repo.description } = OVERRIDES[repo.name] ?? {};
+  return { repo: { ...repo, title, description }, type: getType(repo), language, languageSlug: language ? slugify(language) : '' };
 }
 
-function renderName({ name, html_url }, heading) {
-  return `<${heading} class="project-name"><a href="${html_url}" target="_blank" rel="noopener">${escapeHtml(name)}${NEW_TAB_NOTE}</a></${heading}>`;
+function renderName({ title, html_url }, heading) {
+  return `<${heading} class="project-name"><a href="${html_url}" target="_blank" rel="noopener">${escapeHtml(title)}${NEW_TAB_NOTE}</a></${heading}>`;
 }
 
 function renderMeta({ repo, type, language, featured }) {
   const stars = repo.stargazers_count;
-  const starredClass = stars >= STARRED_AT ? ' is-starred' : '';
-  const starsText = stars ? `${stars} ${stars === 1 ? 'star' : 'stars'}` : '';
+  const starsMeta = stars >= MIN_STARS ? `\n          <span class="meta-stars">${stars} stars</span>` : '';
   // Rounded down, and only shown once it is large enough to mean something.
   const downloadsMeta = repo.downloads >= 100
     ? `\n          <span class="meta-downloads">${(Math.floor(repo.downloads / 100) * 100).toLocaleString('en-US')}+ downloads</span>`
     : '';
   // Only featured work: other repos' homepages aren't all demos.
   const demoLink = featured && repo.homepage
-    ? `\n          <a class="project-demo" href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of ${escapeHtml(repo.name)} (opens in a new tab)</span></a>`
+    ? `\n          <a class="project-link" href="${escapeHtml(repo.homepage)}" target="_blank" rel="noopener">Live demo<span class="visually-hidden"> of ${escapeHtml(repo.name)} (opens in a new tab)</span></a>`
+    : '';
+  const downloadLink = repo.apk_url
+    ? `\n          <a class="project-link" href="${escapeHtml(repo.apk_url)}">Download for Android<span class="visually-hidden">: ${escapeHtml(repo.name)}</span></a>`
     : '';
   return `<p class="project-meta">
           <span class="meta-platform">${type.label}</span>
-          <span class="meta-language">${escapeHtml(language)}</span>
-          <span class="meta-stars${starredClass}">${starsText}</span>${downloadsMeta}
-          <span>Updated <time datetime="${repo.pushed_at.slice(0, 10)}">${formatMonthYear(repo.pushed_at)}</time></span>${demoLink}
+          <span class="meta-language">${escapeHtml(language)}</span>${starsMeta}${downloadsMeta}
+          <span>Updated <time datetime="${repo.pushed_at.slice(0, 10)}">${formatMonthYear(repo.pushed_at)}</time></span>${demoLink}${downloadLink}
         </p>`;
 }
 

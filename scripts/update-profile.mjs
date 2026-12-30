@@ -6,6 +6,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { escapeHtml, NEW_TAB_NOTE, replaceBlock } from './lib/html.mjs';
+import { getFullLevel, getPlainLevel, LEVELS } from './lib/levels.mjs';
 
 const HOME_PAGE = new URL('../index.html', import.meta.url);
 const AWARDS_PAGE = new URL('../awards/index.html', import.meta.url);
@@ -13,7 +14,6 @@ const PROFILE_FILE = new URL('../data/profile.json', import.meta.url);
 
 // Results that count towards the record at the top of the awards page.
 const RECORD_RESULTS = ['Champion', 'Qualifier'];
-const LEVELS = ['local', 'cluster', 'national'];
 
 const capitalize = (text) => text[0].toUpperCase() + text.slice(1);
 
@@ -104,7 +104,7 @@ function describeTimes(count) {
 
 function describeRecord(competition) {
   const phrases = collectRecord(competition).map(({ level, result, years }) =>
-    result === 'Champion' ? `${level} champion ${describeTimes(years.length)}` : `a ${level} qualifier`);
+    result === 'Champion' ? `${getPlainLevel(level)} champion ${describeTimes(years.length)}` : `a ${getPlainLevel(level)} qualifier`);
   return phrases.length > 1 ? `${phrases.slice(0, -1).join(', ')} and ${phrases.at(-1)}` : phrases[0] ?? '';
 }
 
@@ -122,7 +122,7 @@ function renderAwardsSummary({ competitions, awards }) {
 function renderRound({ level, result, date, venue }) {
   const wonClass = result === 'Champion' ? ' is-won' : '';
   return `            <li class="round${wonClass}">
-              <p class="round-level">${level}</p>
+              <p class="round-level">${getFullLevel(level)}</p>
               <p class="round-result">${escapeHtml(result)}</p>
               <p class="round-detail">${renderDay(date)}<br>${escapeHtml(venue)}</p>
             </li>`;
@@ -146,7 +146,7 @@ function renderCompetition(competition) {
   const { id, name, intro, years } = competition;
   const about = intro.map((text) => `      <p class="section-intro">${escapeHtml(text)}</p>`).join('\n');
   const rows = collectRecord(competition).map(({ level, result, years: wonYears }) => renderRow(
-    result === 'Champion' ? `Champion, ${level} level` : `${capitalize(level)} qualifier`,
+    result === 'Champion' ? `Champion, ${getFullLevel(level)} level` : `${capitalize(getFullLevel(level))} qualifier`,
     wonYears.map((year) => `<span class="date-range">${year}</span>`).join(', '),
     'row-detail'));
   const list = `      <ol class="award-year-list" role="list" reversed>

@@ -34,7 +34,8 @@
     ],
     "stargazers_count": 23,
     "pushed_at": "2026-12-30T08:43:18Z",
-    "downloads": 1169
+    "downloads": 1169,
+    "apk_url": "https://github.com/mowtiie/Centsation/releases/download/v1.8/Centsation-1.8.apk"
   },
   {
     "name": "Dearest",
@@ -109,7 +110,8 @@
     ],
     "stargazers_count": 1,
     "pushed_at": "2026-12-28T13:23:14Z",
-    "downloads": 23
+    "downloads": 23,
+    "apk_url": "https://github.com/mowtiie/Spinebound/releases/download/v1.4/Spinebound-1.4.apk"
   },
   {
     "name": "Barangay-RMS",
@@ -192,25 +194,6 @@
     "pushed_at": "2026-12-19T12:21:55Z"
   },
   {
-    "name": "Faithfully-Web",
-    "description": "The website for the Faithfully system.",
-    "html_url": "https://github.com/mowtiie/Faithfully-Web",
-    "homepage": "https://alliyannah.love/",
-    "language": "JavaScript",
-    "topics": [
-      "css",
-      "firebase",
-      "firebase-auth",
-      "firebase-storage",
-      "firestore",
-      "html",
-      "javascript",
-      "website"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-12-19T12:09:12Z"
-  },
-  {
     "name": "git-tuck",
     "description": "Back up the files you keep out of Git to a private destination of your own",
     "html_url": "https://github.com/mowtiie/git-tuck",
@@ -264,22 +247,6 @@
     ],
     "stargazers_count": 1,
     "pushed_at": "2026-11-28T19:02:00Z"
-  },
-  {
-    "name": "Neovim-Config",
-    "description": "This is my personal configuration for Neovim",
-    "html_url": "https://github.com/mowtiie/Neovim-Config",
-    "homepage": "",
-    "language": "Lua",
-    "topics": [
-      "dotfiles",
-      "lua",
-      "neovim",
-      "neovim-config",
-      "nvim"
-    ],
-    "stargazers_count": 0,
-    "pushed_at": "2026-11-20T16:09:30Z"
   },
   {
     "name": "Harriet",

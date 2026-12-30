@@ -246,6 +246,13 @@ main > section > :not(.section-title) { grid-column: 2; }
   text-wrap: pretty;
 }
 
+.intro-about + .intro-about { margin-top: 0.75rem; }
+
+.intro-goal {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
 .intro-links {
   display: flex;
   flex-wrap: wrap;
@@ -465,11 +472,10 @@ main > section > :not(.section-title) { grid-column: 2; }
   color: var(--text-soft);
 }
 
-.meta-language:empty,
-.meta-stars:empty { display: none; }
+.meta-language:empty { display: none; }
 
 .meta-downloads,
-.meta-stars.is-starred {
+.meta-stars {
   color: var(--text);
   font-weight: 600;
 }
@@ -483,7 +489,7 @@ main > section > :not(.section-title) { grid-column: 2; }
 }
 
 /* Above the name's stretched link, so it can be clicked on its own. */
-.project-demo {
+.project-link {
   position: relative;
   z-index: 1;
   color: var(--text);
@@ -779,7 +785,7 @@ main > section > :not(.section-title) { grid-column: 2; }
   .rows a,
   .intro-links a,
   .section-more a,
-  .project-demo,
+  .project-link,
   .filter-reset:not([hidden]),
   .filter-clear {
     display: inline-flex;

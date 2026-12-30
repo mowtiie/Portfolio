@@ -10,6 +10,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { escapeHtml } from './lib/html.mjs';
+import { getFullLevel, getPlainLevel } from './lib/levels.mjs';
 
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const ROOT = new URL('../', import.meta.url);
@@ -84,7 +85,7 @@ function summarizeCompetition({ name, role, years }) {
   for (const { rounds } of [...years].reverse()) {
     for (const { level, result, date } of rounds) {
       if (result !== 'Champion' && result !== 'Qualifier') continue;
-      const label = `${capitalize(level)} ${result}`;
+      const label = `${capitalize(getPlainLevel(level))} ${result}`;
       if (!wins.has(label)) wins.set(label, []);
       wins.get(label).push(formatMonth(date));
     }
@@ -100,7 +101,7 @@ function listCompetition({ name, role, years }) {
     `${capitalize(name)} ${year}`,
     app ? [app.name, app.description].filter(Boolean).join(', ') : '',
     '',
-    rounds.map(({ level, result, date, venue }) => `${capitalize(level)}: ${result}, ${venue}, ${formatMonth(date)}`),
+    rounds.map(({ level, result, date, venue }) => `${capitalize(getFullLevel(level))}: ${result}, ${venue}, ${formatMonth(date)}`),
   )).join('');
 }
 

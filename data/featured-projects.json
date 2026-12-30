@@ -1,7 +1,7 @@
 [
   {
     "name": "Barangay-RMS",
-    "summary": "Census records and online document requests for Barangay Balibago, Lian. Residents request documents and reserve the court online. BSIT capstone presented to the barangay; I was a full-stack developer in a team of four and built the core modules.",
+    "summary": "Records and online services for Barangay Balibago, Lian. Residents request documents and reserve the court online, and staff keep the census. This was my final-year project in a team of four, presented to the barangay. As a full-stack developer, I built the court reservation, document request and census parts.",
     "stack": "PHP, MySQL, JavaScript",
     "image": {
       "file": "barangay-rms.webp",
@@ -10,7 +10,7 @@
   },
   {
     "name": "Centsation",
-    "summary": "Offline savings tracker for Android with goals, deadlines and backups. No account, no ads and no internet permission.",
+    "summary": "Savings tracker for Android that works without internet. Set goals and deadlines, and back up your records. No account and no ads. I built it on my own.",
     "stack": "Java, SQLite, Material 3",
     "image": {
       "file": "centsation.webp",
@@ -19,7 +19,7 @@
   },
   {
     "name": "Spinebound",
-    "summary": "Offline EPUB reader for Android with highlights, notes, read aloud and tablet layouts.",
+    "summary": "E-book reader for Android that works without internet. Highlight, take notes or have a book read aloud. I built it on my own.",
     "stack": "Kotlin, Jetpack Compose, Room",
     "image": {
       "file": "spinebound.webp",
@@ -28,7 +28,7 @@
   },
   {
     "name": "Saleling",
-    "summary": "Point-of-sale and inventory system for a clothing store, with admin and cashier roles. A school team project where I built the core modules as a full-stack developer.",
+    "summary": "Sales counter and stock system for a clothing store, with separate admin and cashier accounts. A school team project where I built the core modules as a full-stack developer.",
     "stack": "C#, Windows Forms, SQL Server",
     "image": {
       "file": "saleling.webp",
